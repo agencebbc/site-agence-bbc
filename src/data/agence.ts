@@ -47,7 +47,7 @@ export const AGENCE = {
   zone: ['Narbonne', 'Grand Narbonne', 'Aude', 'Occitanie'],
   reglementaire: {
     statut: "Agents généraux d'assurance et intermédiaires en assurance exerçant une activité de courtage",
-    orias: ['21 006 184', '24 003 571'],
+    orias: ['21006184', '24003571', '26013273'], // le dernier : Chloé Bouyssou
     structure: "SPEC Baurain & Couralet (société en participation d'exercice conjoint)",
     siren: A_COMPLETER,
     iobsp: A_COMPLETER,
