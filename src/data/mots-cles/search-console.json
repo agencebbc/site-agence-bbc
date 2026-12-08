@@ -1,0 +1,6 @@
+{
+ "_lisezmoi": "Export Search Console importé avec npm run import:gsc -- <fichier.csv>. Vide tant que le site n'est pas ouvert à Google.",
+ "periode": null,
+ "importeLe": null,
+ "requetes": []
+}

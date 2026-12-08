@@ -1,0 +1,191 @@
+---
+// Tableau de bord interne : ce que les gens cherchent sur Google autour de nos métiers, semaine après semaine,
+// et ce que nos textes couvrent déjà. Page non référencée (noindex, exclue du plan du site et de robots.txt).
+import Base from '../../layouts/Base.astro';
+import { analyser, aTraiter, UNIVERS, JOURNAL, GSC, RELEVES, type Univers, type Couverture, type Intention } from '../../data/mots-cles/analyse';
+
+const { dernier, precedent, cibles } = analyser();
+const priorites = aTraiter(cibles);
+const releves = cibles.filter((c) => c.releve);
+const lignes = releves.flatMap((c) => c.lignes);
+const nouvelles = lignes.filter((l) => l.evolution === 'nouveau' && l.intention !== 'marque').length;
+const nonCouvertes = lignes.filter((l) => l.priorite > 0).length;
+const sansPage = cibles.filter((c) => !c.page);
+const parUnivers = (Object.keys(UNIVERS) as Univers[])
+  .map((u) => ({ id: u, titre: UNIVERS[u], cibles: cibles.filter((c) => c.univers === u) }))
+  .filter((u) => u.cibles.length);
+
+const dateFr = (iso: string | null | undefined) =>
+  iso ? new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+const libelleCouverture: Record<Couverture, string> = { couvert: 'Couvert', partiel: 'Partiel', absent: 'Absent' };
+const libelleIntention: Record<Intention, string> = { question: 'Question', prix: 'Prix', marque: 'Marque', autre: 'Recherche' };
+const fleche = (e: string, ecart: number) =>
+  e === 'nouveau' ? 'Nouveau' : e === 'hausse' ? `▲ ${ecart}` : e === 'baisse' ? `▼ ${-ecart}` : e === 'stable' ? '=' : '';
+const gsc = GSC.requetes.slice().sort((a, b) => b.impressions - a.impressions).slice(0, 25);
+---
+<Base titre="Suivi des mots-clés" description="Tableau de bord interne de l'agence : recherches Google sur l'assurance et couverture des textes du site, mis à jour chaque semaine." noindex>
+  <div class="conteneur suivi">
+    <header class="tete">
+      <p class="surtitre">Outil interne · non référencé</p>
+      <h1>Suivi des mots-clés</h1>
+      <p class="chapo">
+        Ce que les internautes tapent dans Google autour de nos métiers, et ce que nos pages y répondent déjà.
+        Relevé du <strong>{dateFr(dernier?.date)}</strong> ({dernier?.semaine ?? '—'}){precedent && <>, comparé au {dateFr(precedent.date)}</>}.
+      </p>
+      {dernier?.note && <p class="note">{dernier.note}</p>}
+      <dl class="chiffres">
+        <div><dt>Expressions suivies</dt><dd>{cibles.length}</dd></div>
+        <div><dt>Relevées cette semaine</dt><dd>{releves.length}</dd></div>
+        <div><dt>Recherches non couvertes</dt><dd>{nonCouvertes}</dd></div>
+        <div><dt>Nouvelles recherches</dt><dd>{precedent ? nouvelles : '—'}</dd></div>
+      </dl>
+    </header>
+
+    <section>
+      <h2>À traiter cette semaine</h2>
+      <p class="aide">Les recherches les mieux placées dans Google auxquelles nos textes ne répondent pas encore. Les questions passent en premier : un intertitre ou une question de FAQ suffit souvent.</p>
+      <div class="tableau-defile">
+        <table>
+          <thead><tr><th>Recherche</th><th>Rang</th><th>Type</th><th>Évolution</th><th>Page à enrichir</th><th>Couverture</th></tr></thead>
+          <tbody>
+            {priorites.map((p) => (
+              <tr>
+                <td class="recherche">{p.suggestion}</td>
+                <td>{p.rang}</td>
+                <td><span class={`pastille ${p.intention}`}>{libelleIntention[p.intention]}</span></td>
+                <td class={`evol ${p.evolution}`}>{fleche(p.evolution, p.ecart)}</td>
+                <td>{p.cible.page ? <a href={p.cible.page}>{p.cible.page}</a> : <em>Article à créer</em>}</td>
+                <td><span class={`couv ${p.couverture}`}>{libelleCouverture[p.couverture]}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {sansPage.length > 0 && (
+        <p class="aide">Sujets sans page sur le site : {sansPage.map((c) => c.expression).join(', ')}.</p>
+      )}
+    </section>
+
+    <section>
+      <h2>Détail par univers</h2>
+      {parUnivers.map((u) => (
+        <details class="univers" open={u.id === 'particuliers'}>
+          <summary>{u.titre} <span>{u.cibles.length} expression{u.cibles.length > 1 ? 's' : ''}</span></summary>
+          {u.cibles.map((c) => (
+            <article class="cible">
+              <h3>{c.expression}</h3>
+              <p class="page-cible">{c.page ? <>Page : <a href={c.page}>{c.page}</a></> : <em>Aucune page : sujet d'article à créer</em>}</p>
+              {!c.releve ? (
+                <p class="aide">Pas encore relevée : elle le sera au prochain relevé automatique.</p>
+              ) : (
+                <ol class="suggestions">
+                  {c.lignes.map((l) => (
+                    <li class={l.intention === 'marque' ? 'marque' : ''}>
+                      <span class="rang">{l.rang}</span>
+                      <span class="texte">{l.suggestion}</span>
+                      <span class={`evol ${l.evolution}`}>{fleche(l.evolution, l.ecart)}</span>
+                      {l.intention === 'marque' ? <span class="pastille marque">Marque</span> : <span class={`couv ${l.couverture}`}>{libelleCouverture[l.couverture]}</span>}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {c.disparues.length > 0 && <p class="aide">Sorties des suggestions : {c.disparues.join(', ')}.</p>}
+            </article>
+          ))}
+        </details>
+      ))}
+    </section>
+
+    <section>
+      <h2>Nos positions dans Google (Search Console)</h2>
+      {gsc.length ? (
+        <>
+          <p class="aide">Période : {GSC.periode} · importé le {dateFr(GSC.importeLe)}. Une position entre 5 et 20 avec beaucoup d'impressions signale un texte à renforcer en priorité.</p>
+          <div class="tableau-defile">
+            <table>
+              <thead><tr><th>Requête</th><th>Impressions</th><th>Clics</th><th>CTR</th><th>Position</th></tr></thead>
+              <tbody>
+                {gsc.map((r) => (
+                  <tr class={r.position >= 5 && r.position <= 20 ? 'a-renforcer' : ''}>
+                    <td class="recherche">{r.requete}</td><td>{r.impressions}</td><td>{r.clics}</td>
+                    <td>{(r.ctr * 100).toFixed(1)} %</td><td>{r.position.toFixed(1)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : (
+        <p class="aide">Disponible une fois le site ouvert à Google : exporter chaque semaine le rapport « Performances › Requêtes » de Search Console en CSV, puis lancer <code>npm run import:gsc -- chemin/du/fichier.csv</code>. Ce sont nos vraies positions et le nombre réel d'affichages.</p>
+      )}
+    </section>
+
+    <section>
+      <h2>Journal des modifications</h2>
+      <ul class="journal">
+        {JOURNAL.map((j) => (
+          <li>
+            <strong>{j.semaine}</strong> · {dateFr(j.date)}
+            <ul>{j.actions.map((a) => <li><a href={a.page}>{a.page}</a> : {a.modification}{a.motsCles.length > 0 && <span class="mots"> ({a.motsCles.join(', ')})</span>}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="methode">
+      <h2>Comment ça marche</h2>
+      <ul>
+        <li><strong>Lundi matin, relevé automatique</strong> : pour chaque expression de <code>src/data/mots-cles/cibles.json</code>, les suggestions que Google propose en France, dans l'ordre. L'ordre reflète la popularité des recherches ; ce n'est pas un nombre de recherches. {RELEVES.length} relevé{RELEVES.length > 1 ? 's' : ''} conservé{RELEVES.length > 1 ? 's' : ''}.</li>
+        <li><strong>Couverture</strong> : « Couvert » si tous les mots utiles de la recherche figurent dans la page cible, « Partiel » si au moins la moitié.</li>
+        <li><strong>Lundi, proposition de modifications</strong> : Claude reprend les priorités, enrichit les textes (intertitres, FAQ, bloc « l'essentiel ») en vérifiant chaque chiffre, et ouvre une pull request. Rien n'est publié sans la validation de Cédric.</li>
+        <li><strong>Exclus</strong> : les recherches qui visent une marque (assureurs, banques, comparateurs). Le site ne cite aucune compagnie.</li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .suivi { padding-block: clamp(2rem, 5vw, 4rem); }
+  .suivi section { margin-top: 3rem; }
+  .surtitre { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--rouge); font-weight: 600; margin-bottom: 0.4rem; }
+  .chapo { max-width: var(--mesure); font-size: 1.1rem; }
+  .note { max-width: var(--mesure); font-size: 0.92rem; color: var(--gris); background: var(--robine-clair); padding: 0.6rem 0.9rem; border-radius: var(--rayon); }
+  .aide { color: var(--gris); font-size: 0.95rem; max-width: var(--mesure); }
+  .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; margin: 1.5rem 0 0; }
+  .chiffres div { background: var(--blanc); border: 1px solid var(--pierre); border-radius: var(--rayon); padding: 0.9rem 1rem; }
+  .chiffres dt { font-size: 0.85rem; color: var(--gris); }
+  .chiffres dd { margin: 0.2rem 0 0; font-family: var(--serif); font-size: 2rem; font-weight: 600; color: var(--robine); }
+  .tableau-defile { overflow-x: auto; background: var(--blanc); border: 1px solid var(--pierre); border-radius: var(--rayon); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td { text-align: left; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--pierre); white-space: nowrap; }
+  th { font-weight: 600; background: var(--robine-clair); color: var(--robine-fonce); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.recherche { white-space: normal; font-weight: 500; min-width: 14rem; }
+  tr.a-renforcer td { background: #fff6e8; }
+  .pastille, .couv { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 999px; }
+  .pastille.question { background: var(--robine-clair); color: var(--robine-fonce); }
+  .pastille.prix { background: var(--sable); color: #6b5a3a; }
+  .pastille.autre { background: #eef0f2; color: var(--gris); }
+  .pastille.marque { background: #f0f0f0; color: #8a8a8a; }
+  .couv.couvert { background: #e3f3e8; color: #1f6b3a; }
+  .couv.partiel { background: #fff1d6; color: #8a5a00; }
+  .couv.absent { background: var(--salin); color: #9b2a22; }
+  .evol { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .evol.nouveau { color: var(--rouge); font-weight: 600; }
+  .evol.hausse { color: #1f6b3a; }
+  .evol.baisse { color: var(--gris); }
+  .univers { background: var(--blanc); border: 1px solid var(--pierre); border-radius: var(--rayon); margin-bottom: 0.75rem; }
+  .univers summary { cursor: pointer; padding: 0.9rem 1.1rem; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+  .univers summary span { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; color: var(--gris); margin-left: 0.5rem; }
+  .cible { padding: 0.5rem 1.1rem 1.1rem; border-top: 1px solid var(--pierre); }
+  .cible h3 { margin: 0.7rem 0 0.2rem; font-size: 1.1rem; }
+  .page-cible { font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .suggestions { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
+  .suggestions li { display: grid; grid-template-columns: 1.6rem 1fr auto auto; gap: 0.6rem; align-items: center; font-size: 0.94rem; padding: 0.2rem 0; }
+  .suggestions li.marque .texte { color: #9a9a9a; }
+  .rang { color: var(--gris); font-variant-numeric: tabular-nums; text-align: right; }
+  .journal { padding-left: 1.1rem; }
+  .journal .mots { color: var(--gris); }
+  .methode ul { max-width: var(--mesure); }
+  .methode li + li { margin-top: 0.5rem; }
+</style>

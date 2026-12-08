@@ -11,5 +11,5 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },
   markdown: { rehypePlugins: [rehypeTypo] },
-  integrations: [sitemap({ filter: (page) => !page.includes('/merci/') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/merci/') && !page.includes('/suivi/') })],
 });
