@@ -16,21 +16,21 @@ const a = AGENCE;
 const expertises = [
   {
     titre: 'Particuliers',
-    photo: 'cles' as CleePhoto,
+    photo: 'familleCuisine' as CleePhoto,
     lien: '/particuliers/',
     texte: 'Toutes les assurances de votre famille, suivies par une même équipe, avec une vue d’ensemble sur vos garanties.',
     points: ['Auto et deux-roues', 'Habitation, résidence secondaire, location', 'Complémentaire santé', 'Prévoyance et accidents de la vie', 'Assurance de prêt et banque'],
   },
   {
     titre: 'Gestion de patrimoine',
-    photo: 'mas' as CleePhoto,
+    photo: 'grandMere' as CleePhoto,
     lien: '/patrimoine/',
     texte: 'Épargne, retraite, transmission : une stratégie construite à partir de vos objectifs et de votre fiscalité, revue avec vous chaque année.',
     points: ['Bilan patrimonial et fiscal', 'Assurance vie et contrat de capitalisation', 'Plan d’épargne retraite (PER)', 'Prévoyance de la famille et du dirigeant', 'Préparation de la transmission'],
   },
   {
     titre: 'Assurance des entreprises',
-    photo: 'chantier' as CleePhoto,
+    photo: 'artisan' as CleePhoto,
     lien: '/entreprises/',
     texte: 'Des garanties dimensionnées pour votre activité, de l’artisan seul à la PME, avec un interlocuteur qui connaît votre métier et votre territoire.',
     points: ['Multirisque professionnelle et pertes d’exploitation', 'Responsabilité civile et décennale', 'Flotte automobile et marchandises transportées', 'Santé et prévoyance collectives', 'Protection du dirigeant et homme clé'],
@@ -69,21 +69,29 @@ const etapes = [
   description="Agence BBC à Narbonne : assurance des particuliers, gestion de patrimoine et assurance des entreprises. Trois agents généraux et neuf collaborateurs à votre écoute."
 >
   <section class="hero">
-    <div class="hero__photo"><Image photo="vignesAude" ratio={16 / 9} prioritaire /></div>
+    <div class="hero__photo">
+      <picture>
+        <source type="image/webp" srcset="/img/accueil-repas-900.webp 900w, /img/accueil-repas-1400.webp 1400w, /img/accueil-repas-1920.webp 1920w" sizes="(min-width: 48rem) 62vw, 100vw" />
+        <img src="/img/accueil-repas-1200.jpg" width="1920" height="1088" alt="Trois générations, famille et amis, partagent un déjeuner sous un olivier devant un mas, vignes et garrigue en arrière-plan" loading="eager" fetchpriority="high" decoding="async" />
+      </picture>
+      <div class="hero__logo" aria-hidden="true"><img src="/img/logo-v-blanc.svg" alt="" width="813" height="538" /></div>
+    </div>
     <div class="conteneur hero__texte">
-      <p class="hero__signature">{a.signature}</p>
-      <h1>Votre agence d’assurance à Narbonne <span class="hero__domaines">Particuliers, patrimoine, entreprises</span></h1>
+      <h1>
+        <span class="hero__accroche">Votre vie mérite mieux <em>qu’un numéro de&nbsp;contrat.</em></span>
+        <span class="hero__domaines">Votre agence d’assurance à Narbonne<span class="hero__sep"> · </span><span class="hero__metiers">Particuliers, patrimoine, entreprises</span></span>
+      </h1>
       <p class="hero__chapo">
-        {NOMS_AGENTS}, agents généraux, et leurs {a.effectif} collaborateurs accompagnent les
-        familles, les chefs d’entreprise et les indépendants du Narbonnais : protéger ce que vous avez construit, le faire
-        fructifier, le transmettre.
+        Trois agents généraux qui vous connaissent. Le jour où il se passe quelque chose, c’est nous que vous appelez.
       </p>
       <div class="actions">
         <a class="bouton bouton--blanc" href="/contact/">Prendre rendez-vous</a>
         <a class="bouton bouton--contour-blanc" href={`tel:${a.telephoneIntl}`}>Appeler le {a.telephone}</a>
       </div>
+
     </div>
   </section>
+
 
 
   <section class="themes conteneur" aria-label="Vos besoins">
@@ -97,6 +105,17 @@ const etapes = [
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="preuves-bande" aria-label="L’agence en chiffres">
+    <div class="conteneur">
+      <ul class="preuves">
+        <li><strong>+ 4 000</strong> particuliers accompagnés</li>
+        <li><strong>300</strong> entreprises assurées</li>
+        <li><strong>1</strong> interlocuteur, du contrat au sinistre</li>
+        <li><strong>3</strong> agents généraux à Narbonne</li>
+      </ul>
+    </div>
   </section>
 
   <section class="section">
@@ -140,7 +159,7 @@ const etapes = [
 
   <section class="section section--blanc">
     <div class="conteneur split">
-      <div class="split__photo"><Image photo="rendezVous" ratio={4 / 3} sizes="(min-width: 56rem) 36rem, 100vw" /></div>
+      <div class="split__photo"><Image photo="conseilCouple" ratio={4 / 3} sizes="(min-width: 56rem) 36rem, 100vw" /></div>
       <div>
         <h2>Notre méthode</h2>
         <ol class="etapes">
@@ -186,7 +205,7 @@ const etapes = [
   </section>
 
   <section class="appel">
-    <div class="appel__photo"><Image photo="vignoble" ratio={21 / 9} /></div>
+    <div class="appel__photo"><Image photo="familleMer" ratio={21 / 9} /></div>
     <div class="conteneur appel__texte">
       <h2>Parlons de vos projets</h2>
       <p>Un premier rendez-vous pour faire le point, à l’agence ou par téléphone.</p>
@@ -199,18 +218,58 @@ const etapes = [
 </Base>
 
 <style>
-  .hero { position: relative; min-height: clamp(34rem, 86vh, 52rem); display: flex; align-items: flex-end; color: var(--blanc); background: var(--encre); overflow: hidden; }
-  .hero__photo { position: absolute; inset: 0; }
-  .hero__photo :global(img) { width: 100%; height: 100%; object-fit: cover; animation: zoom 14s ease-out both; }
-  .hero::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(35, 35, 40, 0.15) 0%, rgba(35, 35, 40, 0.55) 45%, rgba(35, 35, 40, 0.92) 100%);
+  .hero { position: relative; min-height: clamp(38rem, 86vh, 50rem); display: flex; align-items: flex-end; color: var(--blanc); background: var(--encre); overflow: hidden; }
+  /* Ordinateur : colonne de texte sur le bleu de la marque à gauche (38 %), photo sans voile à droite (62 %) */
+  .hero { background: var(--robine-fonce); }
+  .hero__photo { position: absolute; top: 0; right: 0; bottom: 0; width: 70%; overflow: hidden; }
+  .hero__photo picture { display: block; height: 100%; }
+  /* Logo de l'agence en surimpression : grand format, centré sur la photo, version blanche sans fond */
+  .hero__logo {
+    position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none;
+    padding: clamp(1.5rem, 6vw, 6rem);
   }
-  .hero__texte { position: relative; z-index: 1; padding-block: 6rem clamp(5rem, 9vw, 7rem); }
-  .hero__domaines { display: block; font-size: 0.5em; font-weight: 500; color: var(--salin); margin-top: 0.5em; letter-spacing: 0; }
-  .hero h1 { color: var(--blanc); max-width: 20ch; font-size: clamp(2.3rem, 1.4rem + 4vw, 4.4rem); }
-  .hero__signature { font-family: var(--serif); font-style: italic; color: var(--salin); font-size: 1.15rem; margin-bottom: 0.8rem; }
-  .hero__chapo { max-width: 56ch; font-size: clamp(1.05rem, 1rem + 0.35vw, 1.22rem); color: #e4e9f5; margin-bottom: 1.8rem; }
+  .hero__photo .hero__logo img {
+    width: min(78%, 46rem); height: auto; max-height: 80%; object-fit: contain; animation: none; display: block;
+    opacity: 0.92; filter: drop-shadow(0 4px 24px rgba(15, 18, 45, 0.55)) drop-shadow(0 1px 3px rgba(15, 18, 45, 0.5));
+  }
+  .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 45%; animation: zoom 14s ease-out both; transform-origin: 50% 60%; }
+  .hero__photo::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 10rem; z-index: 1;
+    background: linear-gradient(90deg, var(--robine-fonce) 15%, rgba(38, 46, 110, 0));
+  }
+  .hero__texte { width: 37%; max-width: none; margin: 0; padding-inline: clamp(1.25rem, 5vw, 6rem) 1rem; box-sizing: border-box; }
+  .hero__texte > * { max-width: 32rem; }
+  .hero__sep { display: none; }
+  .hero__metiers { display: block; font-weight: 500; color: var(--salin); }
+  /* Téléphone : la photo en haut, bien visible, puis le texte sur fond bleu */
+  @media (max-width: 47.99rem) {
+    .hero { display: block; min-height: 0; background: var(--robine-fonce); }
+    .hero__photo { position: relative; width: 100%; height: 52vh; min-height: 18rem; }
+    .hero__photo img { object-position: 62% 50%; }
+    .hero__photo::after { inset: auto 0 0 0; width: auto; height: 35%; background: linear-gradient(180deg, rgba(38, 46, 110, 0), var(--robine-fonce)); }
+    .hero__texte { width: auto; padding-inline: var(--gouttiere); margin: -3.5rem auto 0; box-sizing: border-box; }
+    .hero__texte > * { max-width: none; }
+    .hero__texte { margin-top: -3.5rem; padding-block: 0 5.5rem; }
+    .hero__sep { display: none; }
+    .hero__metiers { display: block; font-weight: 500; color: var(--salin); }
+  }
+  .hero__texte { position: relative; z-index: 1; padding-block: 7rem clamp(6rem, 10vw, 8rem); }
+  .hero h1 { color: var(--blanc); margin: 0 0 1.4rem; }
+  .hero__accroche {
+    display: block; max-width: 15ch; font-size: clamp(2.6rem, 1rem + 3vw, 4.2rem); line-height: 1.02; letter-spacing: -0.02em;
+    text-wrap: balance; text-shadow: 0 2px 30px rgba(20, 22, 50, 0.35);
+  }
+  .hero__accroche em { font-style: italic; color: var(--salin); }
+  .hero__domaines {
+    display: inline-block; margin-top: 1.4rem; padding-top: 0.9rem; border-top: 3px solid var(--rouge);
+    font-family: var(--sans); font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1.05rem); font-weight: 600; letter-spacing: 0.02em; color: var(--blanc);
+  }
+  .hero__chapo { max-width: 50ch; font-size: clamp(1.08rem, 1rem + 0.4vw, 1.28rem); color: #eef0fa; margin-bottom: 1.8rem; }
+  .preuves-bande { padding-block: 2.6rem 0.5rem; }
+  .preuves { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem 2rem; color: var(--gris); font-size: 0.95rem; }
+  @media (min-width: 56rem) { .preuves { grid-template-columns: repeat(4, 1fr); } }
+  .preuves li { display: flex; flex-direction: column; line-height: 1.3; padding-left: 1rem; border-left: 3px solid var(--rouge); }
+  .preuves strong { font-family: var(--serif); font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem); font-weight: 650; color: var(--robine); line-height: 1.1; }
   @keyframes zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 
   .expertises { display: grid; gap: 1.8rem; margin-top: 2.5rem; }
