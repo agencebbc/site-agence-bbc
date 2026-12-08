@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Rdv from '../../components/Rdv.astro';
 import Image from '../../components/Image.astro';
 import CarteArticle from '../../components/CarteArticle.astro';
+import Experience from '../../components/Experience.astro';
 import { PHOTOS, type CleePhoto } from '../../data/photos';
 import { AUTEURS, CATEGORIES } from '../../data/agence';
 import { idAgence, schemaFilAriane, schemaPersonne } from '../../data/schema';
@@ -108,6 +109,8 @@ const jsonLd = [
       </section>
     )}
 
+    <div class="article__xp"><Experience /></div>
+
     <Rdv sujet={data.categorie} />
 
     <footer class="article__pied">
@@ -206,5 +209,6 @@ const jsonLd = [
     line-height: 1.55;
   }
   .lies { margin-top: 4rem; }
+  .article__xp { margin-top: 3rem; max-width: none !important; }
   .lies h2 { font-size: 1.6rem; }
 </style>

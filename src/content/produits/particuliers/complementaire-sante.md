@@ -40,6 +40,17 @@ faq:
     r: "Vous pouvez demander à conserver la complémentaire collective de votre ancienne entreprise, dans des conditions tarifaires encadrées. C'est le bon moment pour comparer avec un contrat individuel adapté à vos nouveaux besoins."
   - q: "Je suis travailleur indépendant : quelles particularités ?"
     r: "Sous conditions, vos cotisations de complémentaire santé peuvent être déductibles de votre bénéfice imposable dans le cadre du dispositif dit Madelin. C'est l'occasion de penser aussi à votre prévoyance."
+conseilsPro:
+  - titre: "Partez de vos dépenses de l'an dernier"
+    texte: "Lunettes, dentiste, kiné, spécialistes : vos relevés de remboursement disent mieux que n'importe quel tableau quelle formule vous convient."
+  - titre: "Demandez toujours un devis avant un gros soin"
+    texte: "Prothèse dentaire, implant, appareil auditif : transmettez le devis à l'agence. Nous calculons ce qui restera à votre charge avant que vous ne vous engagiez."
+  - titre: "Lisez les pourcentages avec méthode"
+    texte: "« 200 % de la base de remboursement » inclut la part de la Sécurité sociale. Nous traduisons les garanties en euros, sur des exemples concrets."
+  - titre: "Ne payez pas pour des garanties inutiles"
+    texte: "Un poste orthodontie après le départ des enfants, une chambre particulière très élevée sans besoin : un contrat se révise quand la vie change."
+  - titre: "Pensez à la prévoyance en même temps"
+    texte: "La santé rembourse vos soins ; la prévoyance protège vos revenus. Les étudier ensemble évite de surprotéger l'un et d'oublier l'autre."
 sources:
   - titre: "DREES — La complémentaire santé, édition 2024 : la réforme du 100 % santé"
     url: https://drees.solidarites-sante.gouv.fr/sites/default/files/2024-07/CS24%20-%20Fiche%2029%20-%20La%20r%C3%A9forme%20du%20100%20%25%20sant%C3%A9%20en%20optique%20et%20en%20proth%C3%A8ses%20auditives%20et%20dentaires.pdf
@@ -47,6 +58,7 @@ sources:
   - titre: "Code des assurances, article L113-15-2 (résiliation à tout moment)"
   - titre: "Loi n° 2019-733 du 14 juillet 2019 relative au droit de résiliation sans frais de contrats de complémentaire santé"
 conseils:
+  - choisir-complementaire-sante
   - tns-per-prevoyance-madelin
 ---
 

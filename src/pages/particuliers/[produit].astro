@@ -7,6 +7,7 @@ import Bandeau from '../../components/Bandeau.astro';
 import Rdv from '../../components/Rdv.astro';
 import Questionnaire from '../../components/Questionnaire.astro';
 import CarteArticle from '../../components/CarteArticle.astro';
+import Experience from '../../components/Experience.astro';
 import { QUESTIONNAIRES } from '../../data/questionnaires';
 import { PHOTOS, type CleePhoto } from '../../data/photos';
 import { idAgence, schemaFilAriane } from '../../data/schema';
@@ -93,6 +94,24 @@ const jsonLd = [
     </div>
   </section>
 
+  <section class="section section--encre conseils-pro" aria-labelledby="conseils-pro-titre">
+    <div class="conteneur">
+      <hr class="filet" />
+      <h2 id="conseils-pro-titre">Le conseil de l'agence</h2>
+      <p class="chapo">Ce que nous recommandons, après des milliers de contrats étudiés et de sinistres suivis à l'agence.</p>
+      <ol class="conseils-pro__liste">
+        {data.conseilsPro.map((c) => <li><h3>{typo(c.titre)}</h3><p>{typo(c.texte)}</p></li>)}
+      </ol>
+      {conseils.length > 0 && (
+        <a class="lien-fleche" href={`/conseils/${conseils[0].id}/`}>Lire nos conseils détaillés →</a>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur"><Experience /></div>
+  </section>
+
   <section class="section section--bleu">
     <div class="conteneur"><Questionnaire q={QUESTIONNAIRES.particuliers} /></div>
   </section>
@@ -163,6 +182,13 @@ const jsonLd = [
   .garanties p { margin: 0; color: var(--gris); }
   .garanties__note { font-size: 0.92rem; color: var(--gris); margin: 1.2rem 0 0; }
   .lisible-large { max-width: 56rem; }
+  .conseils-pro__liste { list-style: none; counter-reset: cp; padding: 0; margin: 2rem 0; display: grid; gap: 1.2rem; }
+  @media (min-width: 50rem) { .conseils-pro__liste { grid-template-columns: repeat(2, 1fr); } }
+  .conseils-pro__liste li { counter-increment: cp; position: relative; padding: 1.3rem 1.3rem 1.3rem 4rem; background: rgba(255,255,255,0.06); border-radius: var(--rayon); border: 1px solid rgba(255,255,255,0.12); }
+  .conseils-pro__liste li::before { content: counter(cp); position: absolute; left: 1.2rem; top: 1.15rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--rouge); color: var(--blanc); font-weight: 750; display: grid; place-items: center; }
+  .conseils-pro__liste h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+  .conseils-pro__liste p { margin: 0; color: #c9d1e6; }
+  .conseils-pro .lien-fleche { color: var(--blanc); }
   .faq { border-bottom: 1px solid var(--pierre); padding: 1rem 0; }
   .faq summary { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; cursor: pointer; line-height: 1.4; }
   .faq p { margin: 0.7rem 0 0; color: var(--gris); }

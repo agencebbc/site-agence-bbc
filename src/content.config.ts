@@ -42,6 +42,8 @@ const produits = defineCollection({
     essentiel: z.array(z.string()).min(3).max(6),
     garanties: z.array(z.object({ titre: z.string(), texte: z.string() })).min(3).max(9),
     faq: z.array(z.object({ q: z.string(), r: z.string() })).min(4),
+    // « Le conseil de l'agence » : réflexes de professionnels, tirés de notre pratique
+    conseilsPro: z.array(z.object({ titre: z.string(), texte: z.string() })).min(3).max(7),
     sources: z.array(z.object({ titre: z.string(), url: z.string().url().optional() })).default([]),
     // Adresses (sans /) des conseils à mettre en avant sur la page
     conseils: z.array(z.string()).default([]),

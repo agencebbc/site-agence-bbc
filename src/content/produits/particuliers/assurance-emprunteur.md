@@ -38,6 +38,19 @@ faq:
     r: "C'est la part du crédit couverte sur chaque emprunteur. Un couple peut s'assurer à 50 % chacun, ou à 100 % chacun pour que le crédit soit entièrement remboursé si l'un des deux disparaît. Le choix dépend de la répartition des revenus du foyer."
   - q: "J'ai eu un problème de santé : puis-je quand même m'assurer ?"
     r: "Oui, dans la grande majorité des cas. Le droit à l'oubli et la convention AERAS encadrent l'accès à l'assurance des personnes présentant un risque aggravé de santé. Nous vous accompagnons dans la constitution du dossier."
+conseils:
+  - changer-assurance-emprunteur-methode
+conseilsPro:
+  - titre: "Demandez la fiche standardisée d'information"
+    texte: "La banque doit vous remettre la liste des garanties qu'elle exige. C'est la base de toute comparaison sérieuse en délégation."
+  - titre: "Comparez le coût total, pas le taux affiché"
+    texte: "Une assurance calculée sur le capital restant dû et une autre sur le capital initial ne se comparent pas au premier coup d'œil. Nous les ramenons au coût sur toute la durée du prêt."
+  - titre: "Ajustez les quotités au couple"
+    texte: "Deux revenus très différents appellent souvent des quotités différentes. Le 50/50 par défaut n'est pas toujours le plus protecteur."
+  - titre: "Vérifiez le dos et les affections psychiques"
+    texte: "Ce sont les exclusions qui posent le plus de difficultés au moment d'un arrêt de travail. Lisez ces clauses avant de signer."
+  - titre: "Ne résiliez jamais avant l'accord de la banque"
+    texte: "Le nouveau contrat doit être accepté avant que l'ancien prenne fin. Nous gérons la chronologie pour qu'il n'y ait aucune période sans couverture."
 sources:
   - titre: "Vie-publique.fr — Loi du 28 février 2022 pour un accès plus juste, plus simple et plus transparent au marché de l'assurance emprunteur"
     url: https://www.vie-publique.fr/loi/282601-loi-28-fevrier-2022-lemoine-assurance-emprunteur-credit-immobilier

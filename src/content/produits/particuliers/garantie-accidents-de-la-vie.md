@@ -38,6 +38,19 @@ faq:
     r: "Elle couvre l'enfant pendant les activités scolaires et souvent extrascolaires, avec des capitaux généralement limités. La GAV couvre toute la famille, toute l'année, avec des plafonds bien plus élevés."
   - q: "Un accident de voiture est-il couvert ?"
     r: "Non. Les accidents de la circulation relèvent de l'assurance auto, et notamment de la garantie du conducteur pour vos propres blessures. Les accidents du travail relèvent de la Sécurité sociale et de la prévoyance."
+conseils:
+  - garantie-accidents-vie-points-a-verifier
+conseilsPro:
+  - titre: "Regardez d'abord le seuil d'intervention"
+    texte: "C'est le critère qui fait le plus de différence : un seuil à 5 % couvre bien plus d'accidents du quotidien qu'un seuil à 30 %."
+  - titre: "Assurez toute la famille, enfants compris"
+    texte: "Les enfants sont les plus exposés aux accidents domestiques et de loisirs. Vérifiez que chacun est bien désigné au contrat."
+  - titre: "Conservez tous les justificatifs médicaux"
+    texte: "Comptes rendus, ordonnances, arrêts, factures : ils fondent l'évaluation des séquelles. Un dossier complet raccourcit les délais."
+  - titre: "Faites-vous assister lors de l'expertise"
+    texte: "Après un accident grave, être accompagné par son propre médecin conseil est un droit. Nous vous expliquons comment faire."
+  - titre: "Ne confondez pas GAV et assurance scolaire"
+    texte: "L'assurance scolaire a des plafonds limités et un périmètre restreint. La GAV protège toute la famille, toute l'année."
 sources:
   - titre: "Service-public.fr — Accident de la vie courante : indemnisation par l'assurance"
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F3077

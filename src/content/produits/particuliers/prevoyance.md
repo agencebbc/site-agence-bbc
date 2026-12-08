@@ -40,10 +40,22 @@ faq:
     r: "En prévoyance individuelle, en général oui. Les réponses doivent être exactes et complètes : une fausse déclaration peut entraîner la nullité du contrat ou une réduction des prestations."
   - q: "Comment désigner les bénéficiaires du capital décès ?"
     r: "Dans la clause bénéficiaire du contrat. Une clause rédigée avec soin et tenue à jour après un mariage, un divorce ou une naissance évite que le capital soit versé à quelqu'un que vous n'auriez pas choisi."
+conseilsPro:
+  - titre: "Chiffrez vos besoins, pas un capital au hasard"
+    texte: "Charges mensuelles, crédit, enfants à charge, épargne disponible : nous partons de votre budget réel pour fixer les indemnités et le capital."
+  - titre: "Lisez la notice de votre contrat collectif"
+    texte: "Salarié, vous êtes peut-être déjà bien couvert, ou pas du tout pour vos proches. Apportez-nous la notice de l'entreprise : nous repérons les manques."
+  - titre: "Choisissez la franchise selon votre trésorerie"
+    texte: "Avec trois mois d'épargne de côté, une franchise plus longue peut suffire. Sans réserve, mieux vaut être indemnisé rapidement."
+  - titre: "Répondez au questionnaire de santé avec précision"
+    texte: "Une omission, même involontaire, peut fragiliser le contrat. Nous vous aidons à remplir le questionnaire et à rassembler les justificatifs."
+  - titre: "Mettez à jour la clause bénéficiaire"
+    texte: "Mariage, PACS, séparation, naissance : la clause rédigée il y a dix ans ne correspond peut-être plus à vos volontés. Relisez-la avec nous."
 sources:
   - titre: "Code des assurances, article L113-8 (fausse déclaration intentionnelle)"
   - titre: "Code général des impôts, article 154 bis (déductibilité des cotisations des travailleurs indépendants)"
 conseils:
+  - prevoyance-proteger-revenus-famille
   - tns-per-prevoyance-madelin
 ---
 

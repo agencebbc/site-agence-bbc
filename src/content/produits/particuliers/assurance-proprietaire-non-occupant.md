@@ -38,6 +38,19 @@ faq:
     r: "Il faut une formule adaptée. En location saisonnière, les occupants changent souvent, le mobilier vous appartient et la question de la responsabilité envers les vacanciers se pose. Nous vérifions que votre contrat couvre bien cet usage."
   - q: "L'assurance PNO est-elle déductible des revenus fonciers ?"
     r: "Pour une location nue au régime réel, les primes d'assurance du propriétaire font partie des charges déductibles des revenus fonciers. Le traitement diffère en location meublée ou en micro-foncier : votre conseiller fiscal ou l'agence peuvent vous orienter."
+conseils:
+  - assurer-logement-loue-conseils
+conseilsPro:
+  - titre: "Demandez l'attestation du locataire chaque année"
+    texte: "À la signature du bail puis à chaque anniversaire. Sans attestation, mettez en demeure : la loi vous permet ensuite d'assurer le logement pour son compte."
+  - titre: "Ne comptez pas sur l'assurance de l'immeuble"
+    texte: "L'assurance souscrite par le syndic couvre les parties communes, pas votre responsabilité de bailleur ni votre lot vide. La PNO reste indispensable en copropriété."
+  - titre: "Signalez chaque période de vacance"
+    texte: "Un logement vide plusieurs mois est plus exposé au dégât des eaux non détecté et au squat. Coupez l'eau et prévenez-nous : certaines garanties en dépendent."
+  - titre: "Adaptez le contrat au type de location"
+    texte: "Nue, meublée ou saisonnière : le mobilier, la responsabilité envers les occupants et les risques changent. Un contrat unique pour tous vos biens n'est pas toujours le bon."
+  - titre: "Regroupez vos biens loués"
+    texte: "Plusieurs logements, plusieurs contrats, plusieurs échéances : nous centralisons et vérifions que chaque bien est assuré pour son usage réel, sans doublon."
 sources:
   - titre: "ANIL — L'assurance habitation est-elle obligatoire ? (à jour au 1er janvier 2026)"
     url: https://www.anil.org/parole-expert-logement-assurance-habitation-obligatoire/

@@ -40,6 +40,19 @@ faq:
     r: "Avec le permis B depuis au moins deux ans et une formation de 7 heures, vous pouvez conduire une 125. Pour l'assureur, vous êtes un conducteur de deux-roues débutant : la garantie du pilote et l'équipement sont d'autant plus importants."
   - q: "Et pour une moto de collection ?"
     r: "Une moto ancienne qui sert surtout aux balades et aux rassemblements relève d'une assurance spécifique, avec une valeur agréée. Elle est présentée dans notre univers Passion."
+conseils:
+  - assurance-moto-scooter-conseils
+conseilsPro:
+  - titre: "Commencez par la garantie du pilote"
+    texte: "À deux-roues, le premier risque, c'est vous. Regardez le capital prévu en cas d'invalidité et le seuil à partir duquel la garantie intervient avant de comparer les prix."
+  - titre: "Assurez votre équipement à sa vraie valeur"
+    texte: "Casque, blouson, gants, airbag : additionnez les factures. Le plafond de la garantie équipement doit couvrir ce total, sinon vous paierez la différence après une chute."
+  - titre: "Respectez à la lettre les conditions du vol"
+    texte: "Antivol homologué, stationnement de nuit dans un local fermé : si le contrat l'exige et que ce n'est pas fait, la garantie vol peut ne pas jouer. Lisez ces clauses avec nous."
+  - titre: "Ne résiliez pas l'hiver, adaptez"
+    texte: "Une moto au garage reste exposée à l'incendie et au vol. Plutôt que de résilier, demandez une formule réduite pendant l'hivernage."
+  - titre: "Gardez une trace du contrôle technique"
+    texte: "Le procès-verbal fait partie de votre dossier : en cas de sinistre ou de revente, il évite des discussions inutiles."
 sources:
   - titre: "Service-public.fr — Équipements obligatoires pour conduire une moto"
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F34168

@@ -38,6 +38,19 @@ faq:
     r: "C'est le montant minimal du litige en dessous duquel l'assureur ne prend pas en charge une procédure judiciaire. L'information juridique et la recherche d'un accord amiable restent généralement accessibles en dessous de ce seuil."
   - q: "Et si je ne suis pas d'accord avec mon assureur sur la suite à donner ?"
     r: "Le contrat prévoit une procédure d'arbitrage. Vous pouvez aussi engager la procédure à vos frais et être remboursé si vous obtenez une solution plus favorable que celle proposée par l'assureur."
+conseils:
+  - protection-juridique-bons-reflexes
+conseilsPro:
+  - titre: "Appelez avant d'écrire à la partie adverse"
+    texte: "Un premier courrier mal rédigé peut affaiblir votre position. Les juristes de la protection juridique vous aident à le formuler."
+  - titre: "Gardez toutes les preuves"
+    texte: "Devis signés, factures, échanges d'e-mails, photos datées : sans preuve, même un bon dossier se défend mal."
+  - titre: "Déclarez le litige avant d'engager des frais"
+    texte: "Des honoraires d'avocat engagés sans accord préalable peuvent ne pas être pris en charge, sauf urgence. Prévenez d'abord."
+  - titre: "Vérifiez ce que vous avez déjà"
+    texte: "Votre contrat habitation ou votre carte bancaire incluent peut-être une protection juridique limitée. Nous faisons le point pour éviter les doublons."
+  - titre: "Pensez-y avant les travaux"
+    texte: "Les litiges avec un artisan sont parmi les plus fréquents. Une protection juridique souscrite avant le chantier peut vous accompagner s'il se passe mal."
 sources:
   - titre: "Code des assurances, articles L127-1 à L127-8 (assurance de protection juridique)"
 ---

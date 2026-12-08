@@ -40,6 +40,19 @@ faq:
     r: "Le délai prévu par votre contrat, qui ne peut être inférieur à 5 jours ouvrés après en avoir eu connaissance. Pour un vol, il est d'au moins 2 jours ouvrés. Appelez l'agence le plus tôt possible : nous vous aidons à remplir le constat et à lancer la prise en charge."
   - q: "Puis-je changer d'assurance auto en cours d'année ?"
     r: "Oui, dès que votre contrat a plus d'un an, à tout moment et sans frais. La résiliation prend effet un mois après que l'assureur a reçu la demande, et c'est le nouvel assureur qui fait la démarche pour vous éviter toute période sans assurance."
+conseils:
+  - assurance-auto-conseils-agent
+conseilsPro:
+  - titre: "Assurez la valeur réelle, pas une habitude"
+    texte: "Une formule tous risques sur une voiture de dix ans coûte parfois plus qu'elle ne rapporte ; un simple tiers sur une voiture neuve financée à crédit peut coûter très cher. Nous réévaluons la formule à chaque changement de véhicule."
+  - titre: "Ne faites jamais l'impasse sur la garantie du conducteur"
+    texte: "C'est la garantie qui manque le plus souvent quand nous reprenons un contrat. Sans elle, vos propres blessures ne sont pas indemnisées si vous êtes responsable. Vérifiez son plafond, pas seulement sa présence."
+  - titre: "Déclarez tous les conducteurs réguliers"
+    texte: "Un enfant qui prend la voiture chaque semaine doit figurer au contrat. Le cacher pour payer moins expose à une réduction d'indemnité le jour de l'accident."
+  - titre: "Pesez la franchise avant de déclarer un petit sinistre"
+    texte: "Pour une rayure ou un rétroviseur, appelez-nous avant de déclarer : selon la franchise et votre responsabilité, la déclaration peut ou non avoir un intérêt. Nous faisons le calcul avec vous."
+  - titre: "Photographiez, puis appelez l'agence"
+    texte: "Photos des véhicules et des lieux, constat signé des deux côtés, coordonnées des témoins : un dossier complet dès le premier jour accélère l'indemnisation. Nous suivons ensuite le sinistre à l'agence."
 sources:
   - titre: "Service-public.fr — Bonus-malus dans l'assurance automobile"
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F2655

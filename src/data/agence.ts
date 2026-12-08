@@ -44,6 +44,17 @@ export const AGENCE = {
       'https://www.google.com/maps/dir/?api=1&destination=7+boulevard+Marcel+Sembat+11100+Narbonne&destination_place_id=ChIJ4a8IjW6ssRIRId41ycwSTo8',
   },
   effectif: 9,
+  // Expérience de l'agence (validée par Cédric le 08/12/2026) : reprise par l'encart « Notre expérience ».
+  experience: {
+    clients: '4\u00a0000',
+    entreprises: '300',
+    points: [
+      { chiffre: '+ de 4\u00a0000', texte: 'particuliers accompagnés' },
+      { chiffre: '300', texte: 'entreprises accompagnées partout en France' },
+      { chiffre: 'En agence', texte: 'vos sinistres gérés par l’équipe qui vous connaît' },
+      { chiffre: 'Global', texte: 'assurances, prévoyance et épargne étudiées ensemble' },
+    ],
+  },
   zone: ['Narbonne', 'Grand Narbonne', 'Aude', 'Occitanie'],
   reglementaire: {
     statut: "Agents généraux d'assurance et intermédiaires en assurance exerçant une activité de courtage",

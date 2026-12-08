@@ -40,6 +40,19 @@ faq:
     r: "Pas forcément. La location saisonnière doit être signalée et donne lieu à une extension spécifique, qui couvre votre responsabilité envers les vacanciers et vos biens pendant leur séjour. Nous adaptons votre contrat."
   - q: "Comment estimer la valeur de mon mobilier ?"
     r: "Faites le tour des pièces en additionnant meubles, électroménager, vêtements, matériel informatique et objets de valeur, au prix de remplacement. Gardez factures et photos : elles facilitent l'indemnisation. Une sous-estimation peut réduire l'indemnité versée."
+conseils:
+  - assurance-habitation-conseils-indemnisation
+conseilsPro:
+  - titre: "Faites l'inventaire de vos biens une fois pour toutes"
+    texte: "Une pièce après l'autre, au prix de remplacement : la plupart des foyers sous-estiment leur mobilier. Gardez factures et photos dans un espace en ligne, hors du logement."
+  - titre: "Déclarez l'usage réel du logement"
+    texte: "Résidence secondaire, location saisonnière, activité professionnelle à domicile, piscine, panneaux solaires : chaque changement doit nous être signalé. C'est ce qui évite les mauvaises surprises au moment du sinistre."
+  - titre: "En zone inondable, préparez-vous avant l'alerte"
+    texte: "Objets de valeur et papiers à l'étage, photos récentes des pièces, numéro de l'agence enregistré : dans l'Aude, ces réflexes simples changent le déroulement d'un sinistre."
+  - titre: "Ne jetez rien avant le passage de l'expert"
+    texte: "Photographiez tout, conservez les biens endommagés et les factures de réparation d'urgence. Nous coordonnons l'expertise et le suivi depuis l'agence."
+  - titre: "Vérifiez les plafonds vol et objets de valeur"
+    texte: "Bijoux, matériel photo, vélos électriques : ils sont souvent limités par des sous-plafonds. Un ajustement suffit parfois à éviter une indemnisation décevante."
 sources:
   - titre: "Service-public.fr — Obligation du locataire : assurance habitation couvrant les risques locatifs"
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F1349
