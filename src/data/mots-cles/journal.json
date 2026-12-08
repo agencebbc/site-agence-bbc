@@ -1,0 +1,16 @@
+{
+ "_lisezmoi": "Journal des modifications de textes faites à partir du suivi des mots-clés. Le plus récent en premier.",
+ "entrees": [
+  {
+   "semaine": "2026-S50",
+   "date": "2026-12-08",
+   "actions": [
+    {
+     "page": "/suivi/mots-cles/",
+     "modification": "Mise en place du suivi hebdomadaire des mots-clés et premier relevé.",
+     "motsCles": []
+    }
+   ]
+  }
+ ]
+}

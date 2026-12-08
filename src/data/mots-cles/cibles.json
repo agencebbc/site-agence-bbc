@@ -1,0 +1,40 @@
+{
+  "_lisezmoi": "Expressions suivies chaque semaine dans les suggestions de Google (France). « page » = page du site qui doit répondre à ces recherches ; null = sujet d'article à créer. Ajouter ou retirer une ligne suffit : le relevé suivant en tient compte.",
+  "cibles": [
+    { "expression": "assurance auto", "univers": "particuliers", "page": "/particuliers/" },
+    { "expression": "assurance habitation", "univers": "particuliers", "page": "/particuliers/" },
+    { "expression": "assurance emprunteur", "univers": "particuliers", "page": "/particuliers/" },
+    { "expression": "assurance prêt immobilier", "univers": "particuliers", "page": "/particuliers/" },
+    { "expression": "garantie accidents de la vie", "univers": "particuliers", "page": "/particuliers/" },
+    { "expression": "mutuelle santé", "univers": "particuliers", "page": "/particuliers/" },
+    { "expression": "assurance scolaire", "univers": "particuliers", "page": null },
+
+    { "expression": "assurance camping-car", "univers": "passion", "page": "/passion/" },
+    { "expression": "assurance moto", "univers": "passion", "page": "/passion/" },
+    { "expression": "assurance voiture de collection", "univers": "passion", "page": "/passion/" },
+    { "expression": "assurance bateau", "univers": "passion", "page": "/passion/" },
+    { "expression": "assurance trottinette électrique", "univers": "passion", "page": "/passion/" },
+
+    { "expression": "assurance vie", "univers": "patrimoine", "page": "/patrimoine/" },
+    { "expression": "plan épargne retraite", "univers": "patrimoine", "page": "/patrimoine/" },
+    { "expression": "contrat de capitalisation", "univers": "patrimoine", "page": "/patrimoine/" },
+    { "expression": "donation", "univers": "patrimoine", "page": "/patrimoine/" },
+
+    { "expression": "assurance décennale", "univers": "professionnels", "page": "/conseils/assurance-decennale/" },
+    { "expression": "assurance dommage ouvrage", "univers": "professionnels", "page": "/conseils/assurance-dommages-ouvrage/" },
+    { "expression": "prévoyance tns", "univers": "professionnels", "page": "/conseils/tns-per-prevoyance-madelin/" },
+    { "expression": "loi madelin", "univers": "professionnels", "page": "/conseils/tns-per-prevoyance-madelin/" },
+    { "expression": "rc pro", "univers": "professionnels", "page": "/entreprises/" },
+    { "expression": "multirisque professionnelle", "univers": "professionnels", "page": "/entreprises/" },
+
+    { "expression": "mutuelle entreprise", "univers": "entreprises", "page": "/entreprises/" },
+    { "expression": "prévoyance collective", "univers": "entreprises", "page": "/entreprises/" },
+    { "expression": "assurance flotte automobile", "univers": "entreprises", "page": "/entreprises/" },
+    { "expression": "assurance homme clé", "univers": "entreprises", "page": "/entreprises/" },
+    { "expression": "cyber assurance", "univers": "entreprises", "page": null },
+    { "expression": "assurance viticulteur", "univers": "entreprises", "page": "/entreprises/" },
+
+    { "expression": "assurance narbonne", "univers": "local", "page": "/" },
+    { "expression": "courtier assurance narbonne", "univers": "local", "page": "/" }
+  ]
+}
