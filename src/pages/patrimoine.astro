@@ -8,6 +8,8 @@ import Questionnaire from '../components/Questionnaire.astro';
 import { QUESTIONNAIRES } from '../data/questionnaires';
 import CarteArticle from '../components/CarteArticle.astro';
 import { schemaFilAriane } from '../data/schema';
+import Recherches from '../components/Recherches.astro';
+import { THEMES, faqJsonLd } from '../data/recherches';
 
 const articles = (await getCollection('conseils', ({ data }) => !data.brouillon && ['epargne-retraite', 'professionnels'].includes(data.categorie))).slice(0, 3);
 
@@ -36,7 +38,7 @@ const faq = [
 const site = Astro.site!;
 const jsonLd = [
   schemaFilAriane(site, [{ nom: 'Accueil', chemin: '/' }, { nom: 'Gestion de patrimoine', chemin: '/patrimoine/' }]),
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
+  faqJsonLd([THEMES.epargner, THEMES.retraite, THEMES.transmettre], faq),
 ];
 ---
 <Base
@@ -84,6 +86,10 @@ const jsonLd = [
     <div class="conteneur"><Questionnaire q={QUESTIONNAIRES.patrimoine} /></div>
   </section>
 
+
+  <Recherches theme={THEMES.epargner} />
+  <Recherches theme={THEMES.retraite} fond="clair" />
+  <Recherches theme={THEMES.transmettre} />
 
   <section class="section section--sable">
     <div class="conteneur">
