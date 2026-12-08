@@ -8,6 +8,8 @@ import Questionnaire from '../components/Questionnaire.astro';
 import { QUESTIONNAIRES } from '../data/questionnaires';
 import CarteArticle from '../components/CarteArticle.astro';
 import { schemaFilAriane } from '../data/schema';
+import Recherches from '../components/Recherches.astro';
+import { THEMES, faqJsonLd } from '../data/recherches';
 
 const articles = (await getCollection('conseils', ({ data }) => !data.brouillon && data.categorie === 'particuliers')).slice(0, 3);
 
@@ -29,7 +31,7 @@ const faq = [
 const site = Astro.site!;
 const jsonLd = [
   schemaFilAriane(site, [{ nom: 'Accueil', chemin: '/' }, { nom: 'Particuliers', chemin: '/particuliers/' }]),
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
+  faqJsonLd([THEMES.famille], faq),
 ];
 ---
 <Base
@@ -61,7 +63,9 @@ const jsonLd = [
   </section>
 
 
-  <section class="section section--blanc">
+  <Recherches theme={THEMES.famille} />
+
+  <section class="section section--sable">
     <div class="conteneur split">
       <div class="split__photo"><Image photo="littoral" ratio={4 / 3} sizes="(min-width: 56rem) 36rem, 100vw" /></div>
       <div>

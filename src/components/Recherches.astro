@@ -1,0 +1,45 @@
+---
+// Rubrique « vos questions » d'un thème : réponses visibles (pas repliées) aux recherches Google les plus fréquentes.
+import type { Theme } from '../data/recherches';
+import { typo } from '../data/typo';
+interface Props { theme: Theme; fond?: 'blanc' | 'sable' | 'clair' }
+const { theme, fond = 'blanc' } = Astro.props;
+---
+<section id={theme.id} class={`section recherches recherches--${fond}`} aria-labelledby={`${theme.id}-titre`}>
+  <div class="conteneur">
+    <hr class="filet" />
+    <h2 id={`${theme.id}-titre`}>{typo(theme.titre)}</h2>
+    <p class="chapo recherches__chapo">{typo(theme.chapo)}</p>
+    <div class="recherches__liste">
+      {theme.questions.map((x) => (
+        <article class="recherches__item">
+          <h3>{typo(x.q)}</h3>
+          {x.r.map((p) => <p>{typo(p)}</p>)}
+          {x.lien && <a class="lien-fleche" href={x.lien.href}>{typo(x.lien.texte)}</a>}
+        </article>
+      ))}
+    </div>
+    <details class="recherches__sources">
+      <summary>Sources (vérifiées le 8 décembre 2026)</summary>
+      <ul>
+        {theme.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{typo(s.titre)}</a> : typo(s.titre)}</li>)}
+      </ul>
+    </details>
+  </div>
+</section>
+
+<style>
+  .recherches { scroll-margin-top: 5rem; }
+  .recherches--blanc { background: var(--blanc); }
+  .recherches--sable { background: var(--sable); }
+  .recherches--clair { background: var(--robine-clair); }
+  .recherches__chapo { max-width: 60ch; }
+  .recherches__liste { display: grid; gap: 1.2rem; margin-top: 2rem; }
+  @media (min-width: 56rem) { .recherches__liste { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2.2rem; } }
+  .recherches__item { border-top: 3px solid var(--robine); padding-top: 1rem; }
+  .recherches__item h3 { font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem); }
+  .recherches__item p { margin-bottom: 0.7em; }
+  .recherches__sources { margin-top: 2rem; font-size: 0.88rem; color: var(--gris); }
+  .recherches__sources summary { cursor: pointer; }
+  .recherches__sources ul { margin: 0.6rem 0 0; padding-left: 1.1rem; }
+</style>

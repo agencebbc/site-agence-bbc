@@ -6,6 +6,8 @@ import Questionnaire from '../components/Questionnaire.astro';
 import Rdv from '../components/Rdv.astro';
 import { QUESTIONNAIRES } from '../data/questionnaires';
 import { schemaFilAriane } from '../data/schema';
+import Recherches from '../components/Recherches.astro';
+import { THEMES, faqJsonLd } from '../data/recherches';
 import type { CleePhoto } from '../data/photos';
 
 const produits: { titre: string; choix: string; photo: CleePhoto; texte: string; points: string[] }[] = [
@@ -17,7 +19,6 @@ const produits: { titre: string; choix: string; photo: CleePhoto; texte: string;
 ];
 
 const faq = [
-  { q: 'Faut-il assurer une trottinette électrique ?', r: 'Oui. Une trottinette électrique est un engin de déplacement personnel motorisé : son utilisateur doit être assuré en responsabilité civile pour les dommages causés aux autres. Votre assurance habitation ne le couvre pas toujours, il faut le vérifier.' },
   { q: 'Qu’est-ce que la valeur agréée pour une voiture de collection ?', r: 'C’est une valeur fixée à l’avance avec l’assureur, souvent après expertise. En cas de sinistre total, l’indemnisation repose sur cette valeur, et non sur une cote d’occasion qui sous-estime souvent les véhicules anciens.' },
   { q: 'Puis-je suspendre l’assurance de ma moto l’hiver ?', r: 'Certaines formules réduisent les garanties pendant la période où la moto ne roule pas, tout en la gardant assurée contre le vol ou l’incendie au garage. Nous regardons avec vous ce qui est adapté à votre usage.' },
 ];
@@ -25,7 +26,7 @@ const faq = [
 const site = Astro.site!;
 const jsonLd = [
   schemaFilAriane(site, [{ nom: 'Accueil', chemin: '/' }, { nom: 'Passion', chemin: '/passion/' }]),
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
+  faqJsonLd([THEMES.passion], faq),
 ];
 ---
 <Base
@@ -65,6 +66,8 @@ const jsonLd = [
   <section class="section section--bleu">
     <div class="conteneur"><Questionnaire q={QUESTIONNAIRES.passion} /></div>
   </section>
+
+  <Recherches theme={THEMES.passion} />
 
   <section class="section">
     <div class="conteneur" style="max-width:56rem">

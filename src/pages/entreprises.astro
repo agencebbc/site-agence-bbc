@@ -8,6 +8,8 @@ import Questionnaire from '../components/Questionnaire.astro';
 import { QUESTIONNAIRES } from '../data/questionnaires';
 import CarteArticle from '../components/CarteArticle.astro';
 import { schemaFilAriane } from '../data/schema';
+import Recherches from '../components/Recherches.astro';
+import { THEMES, faqJsonLd } from '../data/recherches';
 import type { CleePhoto } from '../data/photos';
 
 const articles = (await getCollection('conseils', ({ data }) => !data.brouillon && ['entreprises', 'professionnels'].includes(data.categorie))).slice(0, 3);
@@ -35,7 +37,10 @@ const etapes = [
   { titre: 'Suivi et sinistres', texte: 'Un interlocuteur dédié, un point annuel, et notre présence quand un sinistre survient.' },
 ];
 
-const jsonLd = [schemaFilAriane(Astro.site!, [{ nom: 'Accueil', chemin: '/' }, { nom: 'Assurance des entreprises', chemin: '/entreprises/' }])];
+const jsonLd = [
+  schemaFilAriane(Astro.site!, [{ nom: 'Accueil', chemin: '/' }, { nom: 'Assurance des entreprises', chemin: '/entreprises/' }]),
+  faqJsonLd([THEMES.entreprise, THEMES.salaries]),
+];
 ---
 <Base
   titre="Assurance des entreprises à Narbonne"
@@ -83,6 +88,9 @@ const jsonLd = [schemaFilAriane(Astro.site!, [{ nom: 'Accueil', chemin: '/' }, {
       </div>
     </div>
   </section>
+
+  <Recherches theme={THEMES.entreprise} fond="clair" />
+  <Recherches theme={THEMES.salaries} />
 
   <section class="section section--sable">
     <div class="conteneur split">

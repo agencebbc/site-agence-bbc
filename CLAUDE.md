@@ -49,4 +49,5 @@ Procédure hebdomadaire :
 ## Mises à jour
 
 - Janvier : mettre à jour tous les articles qui citent le PASS ou une loi de finances (`misAJour`).
+- Rubriques « vos questions » des pages univers (`src/data/recherches.ts`, une par vignette de la page d'accueil, ancres `#epargner`, `#retraite`, `#transmettre`, `#mon-entreprise`, `#mes-salaries`, `#vos-questions`, `#ma-famille`) : intitulés formulés comme les recherches Google les plus fréquentes du thème. C'est là que l'on ajoute ou reformule une question quand une recherche fréquente n'est pas couverte. Chiffres à revoir chaque janvier (PASS, plafonds PER, abattements) ; le don logement exonéré cesse le 31 décembre 2026.
 - Dès qu'une règle change, corriger l'article concerné plutôt que d'en écrire un nouveau : l'adresse de la page ne change jamais.
