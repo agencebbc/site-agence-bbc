@@ -25,7 +25,7 @@ const r = a.reglementaire;
     <h2>Statut d'intermédiaire</h2>
     <p>
       {r.statut}. Immatriculations au registre unique des intermédiaires en assurance, banque et finance (ORIAS)
-      sous les numéros {r.orias.join(' et ')}, consultables sur <a href="https://www.orias.fr" rel="noopener">orias.fr</a>.
+      sous les numéros {r.orias.join(', ').replace(/, ([^,]*)$/, ' et $1')}, consultables sur <a href="https://www.orias.fr" rel="noopener">orias.fr</a>.
     </p>
     <p>Intermédiaire en opérations de banque et en services de paiement : <A v={r.iobsp} />.</p>
     <p>Autorité de contrôle : {r.acpr.nom}, {r.acpr.adresse}.</p>

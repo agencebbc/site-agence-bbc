@@ -62,7 +62,7 @@ const a = AGENCE;
         <h2>L'agence</h2>
         <p>{a.adresse.rue}<br />{a.adresse.codePostal} {a.adresse.ville}</p>
         <p>{a.horaires.texte}</p>
-        <p><a href={`tel:${a.telephoneIntl}`}>{a.telephone}</a></p>
+        <p><a href={`tel:${a.telephoneIntl}`}>{a.telephone}</a><br /><a href={`mailto:${a.email}`}>{a.email}</a></p>
         <p><a href={a.google.itineraire} rel="noopener">Itinéraire</a> <span aria-hidden="true">/</span> <a href={a.google.avis} rel="noopener">Avis Google</a></p>
       </div>
     </aside>

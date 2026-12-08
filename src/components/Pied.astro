@@ -1,5 +1,5 @@
 ---
-import { AGENCE } from '../data/agence';
+import { AGENCE, liste } from '../data/agence';
 const a = AGENCE;
 const annee = new Date().getFullYear();
 ---
@@ -13,7 +13,8 @@ const annee = new Date().getFullYear();
       <p>
         {a.adresse.rue}<br />
         {a.adresse.codePostal} {a.adresse.ville}<br />
-        <a href={`tel:${a.telephoneIntl}`}>{a.telephone}</a>
+        <a href={`tel:${a.telephoneIntl}`}>{a.telephone}</a><br />
+        <a href={`mailto:${a.email}`}>{a.email}</a>
       </p>
       <p>{a.horaires.texte}</p>
     </div>
@@ -33,7 +34,7 @@ const annee = new Date().getFullYear();
   </div>
   <div class="conteneur pied__legal">
     <p>
-      {a.reglementaire.statut}. Immatriculations ORIAS n° {a.reglementaire.orias.join(' et n° ')}, vérifiables sur{' '}
+      {a.reglementaire.statut}. Immatriculations ORIAS n° {liste(a.reglementaire.orias, ' et n° ').replace(/, /g, ', n° ')}, vérifiables sur{' '}
       <a href="https://www.orias.fr" rel="noopener">orias.fr</a>.
     </p>
     <p>

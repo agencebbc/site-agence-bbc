@@ -40,7 +40,7 @@ Procédure hebdomadaire :
 ## Interdits (conformité DDA et image de l'agence)
 
 - Pas de promesse : « meilleur », « garanti », « gratuit », « sans risque », rendement futur.
-- Aucune mention d'AXA (nom, produits, logo) tant que la compagnie n'a pas validé le site.
+- Aucune mention d'AXA (nom, produits, logo) tant que la compagnie n'a pas validé le site. Seule exception validée par Cédric : l'e-mail de l'agence, agence.bbc@axa.fr.
 - Pas de tarif, de nom de produit ou de comparatif nominatif sans validation écrite de Cédric.
 - Aucune donnée de client, même anonymisée de façon reconnaissable.
 - Pas de chiffre sans source vérifiée le jour de la rédaction.

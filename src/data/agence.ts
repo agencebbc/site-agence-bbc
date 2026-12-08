@@ -26,7 +26,7 @@ export const AGENCE = {
   geo: { latitude: 43.18761, longitude: 3.00485 },
   telephone: '04\u00a068\u00a041\u00a003\u00a012',
   telephoneIntl: '+33468410312',
-  email: A_COMPLETER,
+  email: 'agence.bbc@axa.fr',
   horaires: {
     texte: typo('Du lundi au vendredi, de 9 h à 12 h et de 14 h à 17 h 30 (le jeudi matin à partir de 10 h). Le samedi matin sur rendez-vous'),
     jours: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
@@ -101,6 +101,9 @@ export const AUTEURS: Record<string, Auteur> = {
 const noms = Object.values(AUTEURS).map((p) => p.nom);
 export const NOMS_AGENTS = `${noms.slice(0, -1).join(', ')} et ${noms[noms.length - 1]}`;
 export const NB_AGENTS = noms.length;
+
+// « a, b et c »
+export const liste = (l: string[], sep = ' et ') => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')}${sep}${l[l.length - 1]}`);
 
 export const CATEGORIES = {
   particuliers: {

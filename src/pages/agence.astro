@@ -54,7 +54,7 @@ const poles = [
 
     <h2>Notre statut</h2>
     <p>
-      {a.reglementaire.statut}. Nous sommes immatriculés à l'ORIAS sous les numéros {a.reglementaire.orias.join(' et ')}
+      {a.reglementaire.statut}. Nous sommes immatriculés à l'ORIAS sous les numéros {a.reglementaire.orias.join(', ').replace(/, ([^,]*)$/, ' et $1')}{' '}
       (<a href="https://www.orias.fr" rel="noopener">orias.fr</a>). Le détail de nos statuts, de la gestion des
       réclamations et de la médiation figure dans les <a href="/mentions-legales/">mentions légales</a>.
     </p>
@@ -63,7 +63,7 @@ const poles = [
     <p>
       {a.adresse.rue}, {a.adresse.codePostal} {a.adresse.ville}.<br />
       {a.horaires.texte}.<br />
-      Téléphone : <a href={`tel:${a.telephoneIntl}`}>{a.telephone}</a>.
+      Téléphone : <a href={`tel:${a.telephoneIntl}`}>{a.telephone}</a>. E-mail : <a href={`mailto:${a.email}`}>{a.email}</a>.
     </p>
     <p><a href={a.google.itineraire} rel="noopener">Itinéraire</a> <span aria-hidden="true">/</span> <a href={a.google.avis} rel="noopener">Nos avis Google</a></p>
 
