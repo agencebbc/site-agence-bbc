@@ -1,0 +1,67 @@
+---
+// Bandeau sous l'en-tête : note Google, et défilement des avis 4-5 étoiles dès qu'ils sont saisis (src/data/avis.ts).
+import { AGENCE } from '../data/agence';
+import { AVIS_AFFICHES, NOTE_GOOGLE } from '../data/avis';
+const note = NOTE_GOOGLE.note.toLocaleString('fr-FR');
+const pleines = Math.floor(NOTE_GOOGLE.note);
+const demi = NOTE_GOOGLE.note - pleines >= 0.5;
+const defile = AVIS_AFFICHES.length > 0;
+const court = (t: string) => (t.length > 140 ? t.slice(0, 137).replace(/\s+\S*$/, '') + '…' : t);
+---
+<aside class="bav" aria-label={`Note Google : ${note} sur 5, ${NOTE_GOOGLE.nombre} avis`}>
+  <a class="bav__note" href={AGENCE.google.avis} rel="noopener">
+    <span class="bav__g" aria-hidden="true">G</span>
+    <span class="bav__etoiles" aria-hidden="true">
+      {Array.from({ length: 5 }, (_, i) => (
+        <span class={i < pleines ? 'p' : i === pleines && demi ? 'd' : ''}>★</span>
+      ))}
+    </span>
+    <strong>{note}/5</strong>
+    <span class="bav__nb">{NOTE_GOOGLE.nombre} avis Google</span>
+  </a>
+
+  {defile ? (
+    <div class="bav__piste" aria-hidden="true">
+      <div class="bav__rail">
+        {[0, 1].map(() => AVIS_AFFICHES.map((a) => (
+          <span class="bav__avis"><span class="bav__mini">{'★'.repeat(a.note)}</span> « {court(a.texte)} » <em>{a.auteur}</em></span>
+        )))}
+      </div>
+    </div>
+  ) : (
+    <a class="bav__lien" href={AGENCE.google.avis} rel="noopener">Lire les avis de nos clients</a>
+  )}
+</aside>
+
+<style>
+  .bav {
+    display: flex; align-items: center; gap: 1.2rem; overflow: hidden;
+    background: var(--robine-clair); border-bottom: 1px solid var(--pierre);
+    padding: 0.45rem var(--gouttiere); font-size: 0.9rem; line-height: 1.3;
+  }
+  .bav__note { display: flex; align-items: center; gap: 0.45rem; flex: none; color: var(--encre); text-decoration: none; }
+  .bav__note:hover strong { text-decoration: underline; }
+  .bav__g {
+    width: 1.3rem; height: 1.3rem; border-radius: 50%; display: grid; place-items: center;
+    background: var(--blanc); color: var(--robine); font-weight: 800; font-size: 0.8rem; border: 1px solid var(--pierre);
+  }
+  .bav__etoiles { letter-spacing: 0.05em; color: #c9cbd6; }
+  .bav__etoiles .p { color: #f2b01e; }
+  .bav__etoiles .d { background: linear-gradient(90deg, #f2b01e 50%, #c9cbd6 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bav__nb { color: var(--gris); }
+  .bav__lien { margin-left: auto; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 30rem) { .bav__lien { display: none; } .bav { justify-content: center; } }
+
+  .bav__piste {
+    flex: 1; min-width: 0; overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+  .bav__rail { display: flex; gap: 3rem; width: max-content; animation: defile 60s linear infinite; }
+  .bav__piste:hover .bav__rail { animation-play-state: paused; }
+  .bav__avis { white-space: nowrap; color: var(--encre); }
+  .bav__avis em { color: var(--gris); font-style: normal; margin-left: 0.3rem; }
+  .bav__mini { color: #f2b01e; margin-right: 0.3rem; }
+  @keyframes defile { to { transform: translateX(calc(-50% - 1.5rem)); } }
+  @media (max-width: 40rem) { .bav__piste { display: none; } .bav { justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .bav__rail { animation: none; } }
+</style>

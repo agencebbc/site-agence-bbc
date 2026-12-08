@@ -4,6 +4,7 @@ import '@fontsource-variable/schibsted-grotesk';
 import '../styles/global.css';
 import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
+import BandeauAvis from '../components/BandeauAvis.astro';
 import { AGENCE, INDEXATION } from '../data/agence';
 import { schemaAgence } from '../data/schema';
 
@@ -47,6 +48,7 @@ const donnees = [schemaAgence(site), ...jsonLd];
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
     <Entete />
+    <BandeauAvis />
     <main id="contenu">
       <slot />
     </main>

@@ -5,8 +5,8 @@
 
 export const NOTE_GOOGLE = {
   note: 4.5,
-  nombre: 101,
-  releveLe: '2026-11-07', // date du relevé : à mettre à jour en même temps que la note
+  nombre: 103,
+  releveLe: '2026-12-08', // date du relevé : à mettre à jour en même temps que la note
 };
 
 export type Avis = { auteur: string; note: 4 | 5; date: string; texte: string };
