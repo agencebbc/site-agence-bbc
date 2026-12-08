@@ -69,7 +69,7 @@ const etapes = [
   description="Agence BBC à Narbonne : assurance des particuliers, gestion de patrimoine et assurance des entreprises. Trois agents généraux et neuf collaborateurs à votre écoute."
 >
   <section class="hero">
-    <div class="hero__photo"><Image photo="familleMer" ratio={16 / 9} prioritaire /></div>
+    <div class="hero__photo"><Image photo="familleJardin" ratio={4 / 5} sizes="(min-width: 48rem) 50vw, 100vw" prioritaire /></div>
     <div class="conteneur hero__texte">
       <h1>
         <span class="hero__accroche">Votre vie mérite mieux <em>qu’un numéro de&nbsp;contrat.</em></span>
@@ -192,7 +192,7 @@ const etapes = [
   </section>
 
   <section class="appel">
-    <div class="appel__photo"><Image photo="familleJardin" ratio={21 / 9} /></div>
+    <div class="appel__photo"><Image photo="familleMer" ratio={21 / 9} /></div>
     <div class="conteneur appel__texte">
       <h2>Parlons de vos projets</h2>
       <p>Un premier rendez-vous pour faire le point, à l’agence ou par téléphone.</p>
@@ -206,20 +206,24 @@ const etapes = [
 
 <style>
   .hero { position: relative; min-height: clamp(38rem, 92vh, 56rem); display: flex; align-items: flex-end; color: var(--blanc); background: var(--encre); overflow: hidden; }
-  .hero__photo { position: absolute; inset: 0; }
-  .hero__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; animation: zoom 14s ease-out both; }
-  /* Voile bleu de la marque, plus dense côté texte : la photo reste lumineuse à droite */
+  /* Ordinateur : texte sur le bleu de la marque à gauche, photo pleine et sans voile à droite (visages bien visibles) */
+  .hero { background: var(--robine-fonce); }
+  .hero__photo { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; }
+  .hero__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: zoom 14s ease-out both; }
   .hero::after {
-    content: ''; position: absolute; inset: 0;
-    background:
-      linear-gradient(90deg, rgba(38, 46, 110, 0.88) 0%, rgba(38, 46, 110, 0.55) 45%, rgba(38, 46, 110, 0.05) 80%),
-      linear-gradient(180deg, transparent 55%, rgba(35, 35, 40, 0.6) 100%);
+    content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 9rem;
+    background: linear-gradient(90deg, var(--robine-fonce), rgba(38, 46, 110, 0));
   }
+  .hero__texte { max-width: var(--large); }
+  .hero__texte > * { max-width: min(36rem, 46vw); }
+  .hero__sep { display: none; }
+  .hero__metiers { display: block; font-weight: 500; color: var(--salin); }
   /* Téléphone : la photo en haut, bien visible, puis le texte sur fond bleu */
   @media (max-width: 47.99rem) {
     .hero { display: block; min-height: 0; background: var(--robine-fonce); }
-    .hero__photo { position: relative; height: 52vh; min-height: 18rem; }
-    .hero::after { inset: 0 0 auto 0; height: 52vh; min-height: 18rem; background: linear-gradient(180deg, rgba(38, 46, 110, 0) 55%, var(--robine-fonce) 100%); }
+    .hero__photo { position: relative; width: 100%; height: 52vh; min-height: 18rem; }
+    .hero::after { inset: 0 0 auto 0; width: auto; height: 52vh; min-height: 18rem; background: linear-gradient(180deg, rgba(38, 46, 110, 0) 70%, var(--robine-fonce) 100%); }
+    .hero__texte > * { max-width: none; }
     .hero__texte { margin-top: -3.5rem; padding-block: 0 5.5rem; }
     .hero__sep { display: none; }
     .hero__metiers { display: block; font-weight: 500; color: var(--salin); }
@@ -227,7 +231,7 @@ const etapes = [
   .hero__texte { position: relative; z-index: 1; padding-block: 7rem clamp(6rem, 10vw, 8rem); }
   .hero h1 { color: var(--blanc); margin: 0 0 1.4rem; }
   .hero__accroche {
-    display: block; max-width: 15ch; font-size: clamp(2.6rem, 1.3rem + 5.2vw, 5.4rem); line-height: 1.02; letter-spacing: -0.02em;
+    display: block; max-width: 15ch; font-size: clamp(2.6rem, 1.3rem + 4vw, 4.6rem); line-height: 1.02; letter-spacing: -0.02em;
     text-wrap: balance; text-shadow: 0 2px 30px rgba(20, 22, 50, 0.35);
   }
   .hero__accroche em { font-style: italic; color: var(--salin); }
