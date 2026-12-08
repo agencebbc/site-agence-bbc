@@ -5,6 +5,49 @@
 export type Photo = { id: string; alt: string; auteur: string; page: string; position?: string };
 
 export const PHOTOS = {
+  // Photos « humaines » de la page d'accueil (déc. 2026)
+  familleMer: {
+    id: 'photo-1707140294433-a68aef513f7f',
+    alt: 'Une famille se promène au bord de la Méditerranée au coucher du soleil',
+    auteur: 'Stefano Bazzoli',
+    page: 'https://unsplash.com/photos/zduCR6TNkco',
+  },
+  familleCuisine: {
+    id: 'photo-1761839258568-fd466a93f68b',
+    alt: 'Parents et enfants cuisinent ensemble dans une cuisine lumineuse',
+    auteur: 'Land O’Lakes, Inc.',
+    page: 'https://unsplash.com/photos/m9cBmbOQCmQ',
+  },
+  familleJardin: {
+    id: 'photo-1761839258657-457dda39b5cc',
+    alt: 'Une famille réunie dans un jardin en été',
+    auteur: 'Land O’Lakes, Inc.',
+    page: 'https://unsplash.com/photos/p6wuN_3Wwqs',
+  },
+  grandMere: {
+    id: 'photo-1758874959820-56eb362040e5',
+    alt: 'Une grand-mère et sa petite-fille partagent le petit-déjeuner en riant',
+    auteur: 'Vitaly Gariev',
+    page: 'https://unsplash.com/photos/ZThZKQjtGLQ',
+  },
+  grandPere: {
+    id: 'photo-1758612897786-2d989c524385',
+    alt: 'Un grand-père apprend la guitare à son petit-fils',
+    auteur: 'Vitaly Gariev',
+    page: 'https://unsplash.com/photos/fEE0btSG9S4',
+  },
+  artisan: {
+    id: 'photo-1713652425093-47778c267769',
+    alt: 'Un artisan, bras croisés, dans son atelier',
+    auteur: 'Andrew Heald',
+    page: 'https://unsplash.com/photos/WV6tnAij3rU',
+  },
+  conseilCouple: {
+    id: 'photo-1780733066519-df99b3123d30',
+    alt: 'Un conseiller présente un projet à un couple lors d’un rendez-vous',
+    auteur: 'Md Ishak Rahman',
+    page: 'https://unsplash.com/photos/WCiJ4z-iekQ',
+  },
   vignesAude: {
     id: 'photo-1543418219-44e30b057fea',
     alt: 'Rangs de vigne sous le soleil rasant, près de Carcassonne',
