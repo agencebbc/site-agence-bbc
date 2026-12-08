@@ -6,6 +6,7 @@ import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
 import { AGENCE, INDEXATION } from '../data/agence';
 import { schemaAgence } from '../data/schema';
+import { PHOTOS, urlPhoto, type CleePhoto } from '../data/photos';
 
 interface Props {
   titre: string;
@@ -13,12 +14,24 @@ interface Props {
   type?: 'website' | 'article';
   jsonLd?: object[];
   noindex?: boolean;
+  // Titre court pour la balise <title> et le partage (≤ 65 caractères conseillés) ; à défaut, `titre`.
+  titreSeo?: string;
+  // Photo de partage (clé de src/data/photos.ts)
+  image?: string;
 }
 
-const { titre, description, type = 'website', jsonLd = [], noindex = false } = Astro.props;
+const { titre, description, type = 'website', jsonLd = [], noindex = false, titreSeo, image = 'rendezVous' } = Astro.props;
 const site = Astro.site!;
 const canonique = new URL(Astro.url.pathname, site).href;
-const titreComplet = titre.includes(AGENCE.nomCourt) ? titre : `${titre} | ${AGENCE.nomCourt} Narbonne`;
+const titreBase = titreSeo ?? titre;
+// « … à Narbonne | Agence BBC » : pas de doublon de la ville dans la balise title
+const titreComplet = titreBase.includes(AGENCE.nomCourt)
+  ? titreBase
+  : titreBase.includes('Narbonne')
+    ? `${titreBase} | ${AGENCE.nomCourt}`
+    : `${titreBase} | ${AGENCE.nomCourt} Narbonne`;
+const photoPartage = PHOTOS[(image in PHOTOS ? image : 'rendezVous') as CleePhoto];
+const imagePartage = urlPhoto(photoPartage.id, 1200, 630);
 const fermer = noindex || !INDEXATION;
 const donnees = [schemaAgence(site), ...jsonLd];
 ---
@@ -34,7 +47,12 @@ const donnees = [schemaAgence(site), ...jsonLd];
     <meta property="og:type" content={type} />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={AGENCE.nom} />
-    <meta property="og:title" content={titre} />
+    <meta property="og:title" content={titreBase} />
+    <meta property="og:image" content={imagePartage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={photoPartage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonique} />
     <meta name="theme-color" content="#313b8c" />

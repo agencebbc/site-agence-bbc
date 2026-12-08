@@ -1,5 +1,6 @@
 ---
 titre: "Protection juridique : les bons réflexes d'un agent pour faire valoir vos droits en cas de litige"
+titreSeo: "Protection juridique : 6 bons réflexes en cas de litige"
 description: "Artisan, voisin, vendeur, employeur : les réflexes d'un agent général pour utiliser sa protection juridique, des preuves au choix de l'avocat. Agence BBC à Narbonne."
 categorie: particuliers
 auteur: sebastien-baurain

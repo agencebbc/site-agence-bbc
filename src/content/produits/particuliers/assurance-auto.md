@@ -1,6 +1,7 @@
 ---
 univers: particuliers
 ordre: 1
+sujet: "l'assurance auto"
 nom: "Assurance auto"
 accroche: "Du tiers au tous risques, jeune conducteur compris, avec assistance et prêt de véhicule selon la formule."
 titre: "Assurance auto à Narbonne"
@@ -70,7 +71,7 @@ Oui. Tout véhicule terrestre à moteur qui circule, ou qui stationne sur la voi
 
 Rouler sans assurance est un délit. Il est puni d'une amende pouvant atteindre 3 750 €, souvent traitée par une amende forfaitaire, et le juge peut ajouter une suspension de permis ou la confiscation du véhicule. Surtout, en cas d'accident, le conducteur non assuré doit rembourser lui-même les victimes.
 
-## Quelle formule choisir ?
+## Quelle formule d'assurance auto choisir ?
 
 Il existe trois grands niveaux, que nous adaptons à votre voiture et à votre usage :
 
@@ -80,7 +81,7 @@ Il existe trois grands niveaux, que nous adaptons à votre voiture et à votre u
 
 Dans tous les cas, nous vous conseillons de regarder de près la **garantie du conducteur**. C'est elle qui indemnise vos propres blessures quand vous êtes responsable de l'accident : sans elle, vous n'êtes pas indemnisé.
 
-## Jeune conducteur : comment limiter le coût ?
+## Jeune conducteur : comment limiter le coût de l'assurance auto ?
 
 Pour l'assureur, un jeune conducteur est une personne titulaire du permis depuis moins de 3 ans, quel que soit son âge. Une surprime peut s'appliquer au départ ; elle diminue chaque année sans accident responsable et disparaît au bout de 3 ans. La conduite accompagnée permet de la réduire.
 
@@ -94,7 +95,7 @@ Selon la situation, il peut être plus intéressant d'assurer le jeune conducteu
 
 Nous suivons ensuite votre dossier avec vous : expertise, garage, véhicule de remplacement si votre contrat le prévoit.
 
-## Pourquoi passer par l'agence ?
+## Pourquoi confier votre assurance auto à l'agence BBC de Narbonne ?
 
 Nous connaissons les routes et les usages du Narbonnais : trajets quotidiens vers Montpellier ou Perpignan, voiture qui dort près de la mer, véhicule utilisé pour une activité saisonnière. Nous regroupons aussi, si vous le souhaitez, les contrats de toute la famille : auto, [deux-roues](/particuliers/assurance-moto-scooter/), [habitation](/particuliers/assurance-habitation/).
 

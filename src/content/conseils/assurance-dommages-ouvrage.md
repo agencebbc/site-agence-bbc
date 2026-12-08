@@ -1,5 +1,6 @@
 ---
 titre: "Assurance dommages-ouvrage : à quoi elle sert, quand la souscrire et les assurances à prévoir autour"
+titreSeo: "Assurance dommages-ouvrage : rôle, prix, quand la souscrire"
 description: "Construire ou rénover : ce que couvre la dommages-ouvrage, quand la souscrire, combien elle coûte et les autres assurances à prévoir pour votre chantier."
 categorie: particuliers
 auteur: cedric-couralet

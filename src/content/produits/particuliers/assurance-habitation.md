@@ -1,6 +1,7 @@
 ---
 univers: particuliers
 ordre: 3
+sujet: "l'assurance habitation"
 nom: "Assurance habitation"
 accroche: "Locataire, propriétaire, résidence secondaire : votre logement, vos biens et votre responsabilité civile."
 titre: "Assurance habitation à Narbonne"
@@ -65,7 +66,7 @@ sources:
   - titre: "Code des assurances, article L113-2 (déclaration de sinistre)"
 ---
 
-## Qui doit assurer son logement ?
+## Qui doit souscrire une assurance habitation ?
 
 - **Le locataire**, d'un logement vide ou meublé : il doit être assuré au moins pour les risques locatifs (incendie, explosion, dégât des eaux) et remettre chaque année son attestation au propriétaire.
 - **Le copropriétaire**, occupant ou bailleur : il doit être assuré au moins en responsabilité civile, pour les dommages que son lot peut causer à la copropriété, aux voisins ou à son locataire.
@@ -99,7 +100,7 @@ Sans arrêté, une tempête ou une forte pluie peuvent être prises en charge pa
 
 Sur le littoral audois, beaucoup de logements sont occupés une partie de l'année seulement, ou loués aux vacanciers. Ces usages doivent être déclarés : ils modifient le risque, et donc les garanties. Une location saisonnière non déclarée peut conduire à un refus ou à une réduction d'indemnisation.
 
-## Pourquoi passer par l'agence ?
+## Pourquoi confier votre assurance habitation à l'agence BBC de Narbonne ?
 
 Parce qu'un contrat habitation se juge le jour du sinistre. Nous vérifions avec vous le montant du mobilier à assurer, les plafonds vol et objets de valeur, les franchises et les conditions de prise en charge. Et quand l'eau monte, vous avez un interlocuteur à Narbonne.
 

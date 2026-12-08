@@ -1,6 +1,7 @@
 ---
 univers: particuliers
 ordre: 4
+sujet: "l'assurance propriétaire non occupant"
 nom: "Propriétaire non occupant"
 accroche: "Le logement que vous louez, nu, meublé ou en saisonnier, protégé entre deux locataires comme pendant le bail."
 titre: "Assurance propriétaire non occupant (PNO) à Narbonne"
@@ -68,7 +69,7 @@ Quand vous louez un logement, deux assurances coexistent. Celle du **locataire**
 - les périodes où le logement est vide, entre deux locataires ou pendant des travaux ;
 - les cas où l'assurance du locataire fait défaut.
 
-## Est-elle obligatoire ?
+## L'assurance PNO est-elle obligatoire ?
 
 En **copropriété**, oui. Depuis la loi ALUR de 2014, chaque copropriétaire, qu'il habite son lot ou le loue, doit être assuré au minimum en responsabilité civile. L'assurance de l'immeuble souscrite par le syndic ne couvre pas votre responsabilité personnelle de bailleur.
 
@@ -80,11 +81,11 @@ Pour une **maison individuelle** louée, la loi ne l'impose pas. Mais un sinistr
 - **Location meublée** : vos meubles et équipements sont à assurer, en plus du bâtiment.
 - **Location saisonnière** : les occupants changent chaque semaine, souvent sans assurance adaptée. Sur le littoral audois, c'est un usage courant qui demande une formule spécifique.
 
-## Quelles options pour un bailleur ?
+## Quelles options d'assurance pour un propriétaire bailleur ?
 
 Selon votre situation, nous pouvons étudier la garantie des loyers impayés, la perte de loyers après un sinistre qui rend le logement inhabitable, ou une [protection juridique](/particuliers/protection-juridique/) pour les litiges liés au bail.
 
-## Pourquoi passer par l'agence ?
+## Pourquoi confier votre assurance propriétaire non occupant à l'agence BBC de Narbonne ?
 
 Beaucoup de propriétaires bailleurs du Narbonnais ont plusieurs biens : un appartement en ville, un studio à la mer, une maison de village. Nous regroupons leurs contrats, vérifions que chaque bien est assuré pour son usage réel et évitons les doublons avec l'assurance de la copropriété.
 

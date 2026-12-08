@@ -1,6 +1,7 @@
 ---
 univers: particuliers
 ordre: 8
+sujet: "l'assurance emprunteur"
 nom: "Assurance de prêt"
 accroche: "L'assurance de votre crédit immobilier, à la signature ou en changement en cours de prêt grâce à la loi Lemoine."
 titre: "Assurance emprunteur (assurance de prêt) à Narbonne"
@@ -63,7 +64,7 @@ sources:
 
 Elle garantit à la banque le remboursement du crédit si l'emprunteur décède, devient invalide ou ne peut plus travailler pendant un temps. Pour vous, elle évite que vos proches héritent d'une dette, ou que le bien soit vendu faute de pouvoir payer les mensualités. La loi ne l'impose pas, mais les banques l'exigent pour accorder un prêt immobilier.
 
-## Faut-il prendre le contrat de la banque ?
+## Faut-il prendre l'assurance de prêt de la banque ?
 
 Pas nécessairement. Le contrat de groupe de la banque mutualise tous les emprunteurs. Un contrat individuel, dit **délégation d'assurance**, est tarifé selon votre profil : âge, état de santé, métier, tabac. Pour un emprunteur jeune et non fumeur, l'écart de coût sur la durée du prêt peut être important.
 
@@ -81,13 +82,13 @@ Le moment est souvent bien choisi quelques années après la signature : le capi
 - **Droit à l'oubli** : un cancer ou une hépatite C dont le protocole thérapeutique est achevé depuis 5 ans sans rechute n'a pas à être déclaré.
 - **Convention AERAS** : pour les autres situations de risque aggravé de santé, elle organise l'examen du dossier.
 
-## Les points à vérifier avant de signer
+## Assurance emprunteur : les points à vérifier avant de signer
 
 1. La définition de l'invalidité : selon votre métier ou selon un barème général.
 2. Le délai de franchise en arrêt de travail.
 3. Les exclusions, notamment le dos et les affections psychiques.
 4. La quotité, à ajuster à la répartition des revenus du couple.
 
-## Pourquoi passer par l'agence ?
+## Pourquoi confier votre assurance emprunteur à l'agence BBC de Narbonne ?
 
 Nous comparons votre contrat actuel ou celui de la banque, constituons le dossier de délégation et vérifions l'équivalence des garanties. Nous la mettons aussi en regard de votre [prévoyance](/particuliers/prevoyance/), qui protège votre famille au-delà du crédit. Votre logement mérite aussi une [assurance habitation](/particuliers/assurance-habitation/) adaptée. Pour une étude, [demandez un rendez-vous](/contact/?sujet=particuliers) avec votre offre de prêt.

@@ -1,6 +1,7 @@
 ---
 univers: particuliers
 ordre: 9
+sujet: "la protection juridique"
 nom: "Protection juridique"
 accroche: "Un litige avec un voisin, un artisan, un vendeur ou un employeur ? Des juristes et la prise en charge des frais de procédure."
 titre: "Assurance protection juridique à Narbonne"
@@ -65,7 +66,7 @@ Elle intervient en trois temps :
 2. **L'amiable** : l'assureur écrit à la partie adverse, négocie, propose une médiation.
 3. **Le judiciaire** : si aucun accord n'est trouvé, il prend en charge les frais de procédure dans la limite des plafonds du contrat.
 
-## Quels litiges sont couverts ?
+## Quels litiges couvre la protection juridique ?
 
 Le périmètre dépend de la formule. Les domaines les plus courants :
 
@@ -75,12 +76,12 @@ Le périmètre dépend de la formule. Les domaines les plus courants :
 - **Voisinage** : bruit, plantations, servitudes.
 - **Travail** : différend avec un employeur, pour les salariés.
 
-## Les points à vérifier
+## Protection juridique : les points à vérifier
 
 - Les **plafonds** par litige et par type de frais.
 - Le **seuil d'intervention** et le **délai de carence**.
 - Les **exclusions**, fréquentes en droit de la famille, en droit fiscal et pour les litiges liés à une activité professionnelle.
 
-## Pourquoi passer par l'agence ?
+## Pourquoi confier votre protection juridique à l'agence BBC de Narbonne ?
 
 Nous vérifions ce que vous avez déjà, souvent sans le savoir, dans votre [assurance habitation](/particuliers/assurance-habitation/) ou votre [assurance auto](/particuliers/assurance-auto/), et ce qui vous manque. Propriétaire bailleur ? Voir aussi l'[assurance propriétaire non occupant](/particuliers/assurance-proprietaire-non-occupant/). Pour en parler, [demandez un rappel](/contact/?sujet=particuliers).

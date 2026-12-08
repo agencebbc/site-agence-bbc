@@ -1,5 +1,6 @@
 ---
 titre: "Indépendants (TNS) : PER, prévoyance et mutuelle Madelin, les plafonds 2026"
+titreSeo: "Indépendants (TNS) : PER, prévoyance, Madelin, plafonds 2026"
 description: "Plafonds 2026 du PER et des contrats Madelin santé et prévoyance pour les TNS, nouveautés de la loi de finances et méthode avant le 31 décembre."
 categorie: professionnels
 auteur: cedric-couralet

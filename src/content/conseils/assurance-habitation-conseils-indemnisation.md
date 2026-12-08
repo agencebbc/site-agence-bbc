@@ -1,5 +1,6 @@
 ---
 titre: "Assurance habitation : les conseils de votre agent pour être bien indemnisé le jour du sinistre"
+titreSeo: "Assurance habitation : nos conseils pour être bien indemnisé"
 description: "Inventaire, usage du logement, inondation, dégât des eaux, plafonds : les conseils d'un agent général pour une assurance habitation qui joue vraiment. Agence BBC."
 categorie: particuliers
 auteur: chloe-bouyssou

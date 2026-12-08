@@ -5,7 +5,7 @@ import Rdv from '../../components/Rdv.astro';
 import Image from '../../components/Image.astro';
 import CarteArticle from '../../components/CarteArticle.astro';
 import Experience from '../../components/Experience.astro';
-import { PHOTOS, type CleePhoto } from '../../data/photos';
+import { PHOTOS, urlPhoto, type CleePhoto } from '../../data/photos';
 import { AUTEURS, CATEGORIES } from '../../data/agence';
 import { idAgence, schemaFilAriane, schemaPersonne } from '../../data/schema';
 import { typo } from '../../data/typo';
@@ -27,6 +27,10 @@ const fmt = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 const minutes = Math.max(1, Math.round((article.body ?? '').split(/\s+/).length / 220));
 const sommaire = headings.filter((h) => h.depth === 2);
 const photo = (data.photo && data.photo in PHOTOS ? data.photo : categorie.photo) as CleePhoto;
+const imageUrl = urlPhoto(PHOTOS[photo].id, 1200, 630);
+// Page produit qui renvoie vers cet article : maillage interne article → offre
+const produit = (await getCollection('produits', ({ data: p }) => !p.brouillon && p.conseils.includes(article.id)))[0];
+const lienProduit = produit ? `/${produit.id}/` : undefined;
 const lies = articles.filter((a) => a.id !== article.id && a.data.categorie === data.categorie).slice(0, 3);
 
 const jsonLd = [
@@ -43,6 +47,8 @@ const jsonLd = [
     author: schemaPersonne(site, data.auteur),
     publisher: { '@id': idAgence(site) },
     articleSection: categorie.titre,
+    image: [imageUrl],
+    ...(data.titreSeo ? { alternativeHeadline: data.titreSeo } : {}),
   },
   ...(data.faq.length
     ? [{
@@ -58,18 +64,19 @@ const jsonLd = [
   schemaFilAriane(site, [
     { nom: 'Accueil', chemin: '/' },
     { nom: 'Conseils', chemin: '/conseils/' },
+    { nom: categorie.titre, chemin: categorie.page },
     { nom: data.titre, chemin: Astro.url.pathname },
   ]),
 ];
 ---
-<Base titre={data.titre} description={data.description} type="article" jsonLd={jsonLd}>
+<Base titre={data.titre} titreSeo={data.titreSeo} description={data.description} type="article" jsonLd={jsonLd} image={photo}>
   <header class="tete">
     <div class="tete__photo"><Image photo={photo} ratio={16 / 7} prioritaire /></div>
     <div class="conteneur tete__texte">
       <nav class="ariane" aria-label="Fil d'Ariane">
         <a href="/">Accueil</a>{' '}<span aria-hidden="true">/</span>{' '}
         <a href="/conseils/">Conseils</a>{' '}<span aria-hidden="true">/</span>{' '}
-        <span>{categorie.titre}</span>
+        <a href={categorie.page}>{categorie.titre}</a>
       </nav>
       <h1>{typo(data.titre)}</h1>
       <p class="tete__meta">
@@ -85,6 +92,14 @@ const jsonLd = [
       <h2 id="essentiel-titre">L'essentiel</h2>
       <ul>{data.essentiel.map((e) => <li>{typo(e)}</li>)}</ul>
     </section>
+
+    {produit && (
+      <a class="offre" href={lienProduit}>
+        <span class="offre__sur">Notre offre</span>
+        <span class="offre__titre">{typo(produit.data.titre)}</span>
+        <span class="offre__texte">Garanties, conseils de l'agence, questions fréquentes et devis en 1 minute →</span>
+      </a>
+    )}
 
     {sommaire.length > 2 && (
       <details class="sommaire">
@@ -209,6 +224,11 @@ const jsonLd = [
     line-height: 1.55;
   }
   .lies { margin-top: 4rem; }
+  .offre { display: flex; flex-direction: column; gap: 0.2rem; margin: 0 0 1.5rem; padding: 1rem 1.2rem; border: 1px solid var(--pierre); border-left: 4px solid var(--rouge); border-radius: var(--rayon); background: var(--blanc); text-decoration: none; color: var(--encre); }
+  .offre:hover { border-color: var(--rouge); }
+  .offre__sur { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rouge); }
+  .offre__titre { font-family: var(--serif); font-weight: 650; font-size: 1.12rem; }
+  .offre__texte { font-size: 0.92rem; color: var(--gris); }
   .article__xp { margin-top: 3rem; max-width: none !important; }
   .lies h2 { font-size: 1.6rem; }
 </style>

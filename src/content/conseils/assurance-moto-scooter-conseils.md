@@ -1,5 +1,6 @@
 ---
 titre: "Assurance moto et scooter : les conseils d'un agent pour protéger d'abord le pilote"
+titreSeo: "Assurance moto et scooter : nos conseils pour protéger le pilote"
 description: "Garantie du pilote, équipement, vol, hivernage, contrôle technique : les conseils d'un agent général pour bien assurer un deux-roues. Agence BBC."
 categorie: particuliers
 auteur: sebastien-baurain

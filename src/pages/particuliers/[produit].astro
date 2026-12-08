@@ -9,7 +9,7 @@ import Questionnaire from '../../components/Questionnaire.astro';
 import CarteArticle from '../../components/CarteArticle.astro';
 import Experience from '../../components/Experience.astro';
 import { QUESTIONNAIRES } from '../../data/questionnaires';
-import { PHOTOS, type CleePhoto } from '../../data/photos';
+import { PHOTOS, urlPhoto, type CleePhoto } from '../../data/photos';
 import { idAgence, schemaFilAriane } from '../../data/schema';
 import { AGENCE } from '../../data/agence';
 import { typo } from '../../data/typo';
@@ -28,6 +28,9 @@ const url = new URL(Astro.url.pathname, site).href;
 const photo = (data.photo in PHOTOS ? data.photo : 'cles') as CleePhoto;
 const fmt = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
 const slug = (p: { id: string }) => p.id.replace(/^particuliers\//, '');
+// « l'assurance auto » → « assurance auto » ; « la prévoyance » → « prévoyance »
+const sujet = data.sujet;
+const motCle = sujet.replace(/^(l['’]|la |le )/i, '');
 const autres = produits.filter((p) => p.id !== produit.id);
 const conseils = (await Promise.all(data.conseils.map((id) => getEntry('conseils', id)))).filter(
   (c): c is NonNullable<typeof c> => !!c && !c.data.brouillon,
@@ -44,6 +47,19 @@ const jsonLd = [
     provider: { '@id': idAgence(site) },
     areaServed: AGENCE.zone.map((nom) => ({ '@type': 'AdministrativeArea', name: nom })),
     audience: { '@type': 'Audience', audienceType: 'Particuliers' },
+    image: urlPhoto(PHOTOS[photo].id, 1200, 630),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url,
+    name: data.titre,
+    description: data.description,
+    inLanguage: 'fr-FR',
+    dateModified: data.misAJour.toISOString(),
+    about: { '@type': 'Thing', name: motCle },
+    publisher: { '@id': idAgence(site) },
+    primaryImageOfPage: urlPhoto(PHOTOS[photo].id, 1200, 630),
   },
   {
     '@context': 'https://schema.org',
@@ -57,7 +73,7 @@ const jsonLd = [
   ]),
 ];
 ---
-<Base titre={data.titre} description={data.description} jsonLd={jsonLd}>
+<Base titre={data.titre} description={data.description} jsonLd={jsonLd} image={photo}>
   <Bandeau
     photo={photo}
     titre={typo(data.titre)}
@@ -72,15 +88,18 @@ const jsonLd = [
 
   <div class="conteneur produit">
     <section class="essentiel" aria-labelledby="essentiel-titre">
-      <h2 id="essentiel-titre">L'essentiel</h2>
+      <h2 id="essentiel-titre">{typo(`L'essentiel sur ${sujet}`)}</h2>
       <ul>{data.essentiel.map((e) => <li>{typo(e)}</li>)}</ul>
+      <p class="essentiel__date">
+        Mis à jour le <time datetime={data.misAJour.toISOString()}>{fmt.format(data.misAJour)}</time> par les agents généraux de l'agence BBC à Narbonne.
+      </p>
     </section>
   </div>
 
   <section class="section garanties-section">
     <div class="conteneur">
       <hr class="filet" />
-      <h2>Ce que nous pouvons couvrir</h2>
+      <h2>{typo(`Les garanties de votre ${motCle}`)}</h2>
       <ul class="garanties">
         {data.garanties.map((g) => <li><h3>{typo(g.titre)}</h3><p>{typo(g.texte)}</p></li>)}
       </ul>
@@ -97,7 +116,7 @@ const jsonLd = [
   <section class="section section--encre conseils-pro" aria-labelledby="conseils-pro-titre">
     <div class="conteneur">
       <hr class="filet" />
-      <h2 id="conseils-pro-titre">Le conseil de l'agence</h2>
+      <h2 id="conseils-pro-titre">{typo(`Nos conseils de pro pour votre ${motCle}`)}</h2>
       <p class="chapo">Ce que nous recommandons, après des milliers de contrats étudiés et de sinistres suivis à l'agence.</p>
       <ol class="conseils-pro__liste">
         {data.conseilsPro.map((c) => <li><h3>{typo(c.titre)}</h3><p>{typo(c.texte)}</p></li>)}
@@ -118,7 +137,7 @@ const jsonLd = [
 
   <section class="section">
     <div class="conteneur lisible-large">
-      <h2 id="faq">Questions fréquentes</h2>
+      <h2 id="faq">{typo(`Questions fréquentes sur ${sujet}`)}</h2>
       {data.faq.map((f) => (
         <details class="faq">
           <summary>{typo(f.q)}</summary>
@@ -153,7 +172,7 @@ const jsonLd = [
 
   <nav class="section autres" aria-labelledby="autres-titre">
     <div class="conteneur">
-      <h2 id="autres-titre">Nos autres assurances pour les particuliers</h2>
+      <h2 id="autres-titre">Nos autres assurances pour les particuliers à Narbonne</h2>
       <ul class="autres__liste">
         {autres.map((p) => (
           <li><a href={`/particuliers/${slug(p)}/`}><span>{p.data.nom}</span><small>{p.data.accroche}</small></a></li>
@@ -173,6 +192,7 @@ const jsonLd = [
   .essentiel h2 { font-size: 1.1rem; margin: 0 0 0.7rem; }
   .essentiel ul { padding-left: 1.2em; margin: 0 0 0.8rem; }
   .essentiel li { margin-bottom: 0.55em; }
+  .essentiel__date { font-size: 0.85rem; color: var(--gris); margin: 0 0 0.8rem; }
   .garanties-section { padding-top: clamp(2.5rem, 6vw, 4rem); }
   .garanties { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 1.1rem; }
   @media (min-width: 44rem) { .garanties { grid-template-columns: repeat(2, 1fr); } }

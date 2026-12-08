@@ -1,5 +1,6 @@
 ---
 titre: "Prévoyance : les questions qu'un agent vous pose pour protéger vos revenus et votre famille"
+titreSeo: "Prévoyance : comment protéger vos revenus et votre famille"
 description: "Besoins réels, contrat d'entreprise, franchise, questionnaire de santé, clause bénéficiaire : la méthode d'un agent général pour construire une prévoyance utile."
 categorie: particuliers
 auteur: cedric-couralet

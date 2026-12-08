@@ -1,5 +1,6 @@
 ---
 titre: "Changer d'assurance de prêt immobilier : la méthode d'un agent général, étape par étape"
+titreSeo: "Changer d'assurance de prêt : la méthode étape par étape"
 description: "Délégation, équivalence des garanties, loi Lemoine, quotités, exclusions, chronologie : la méthode d'un agent général pour changer d'assurance de prêt."
 categorie: particuliers
 auteur: cedric-couralet

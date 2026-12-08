@@ -1,5 +1,6 @@
 ---
 titre: "Propriétaire bailleur : les conseils d'un agent pour bien assurer un logement que vous louez"
+titreSeo: "Bien assurer un logement loué : conseils au propriétaire"
 description: "Assurance PNO, attestation du locataire, logement vide, location meublée ou saisonnière : les conseils d'un agent général aux propriétaires bailleurs. Agence BBC."
 categorie: particuliers
 auteur: sebastien-baurain

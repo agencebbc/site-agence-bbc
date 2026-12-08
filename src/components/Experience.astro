@@ -9,7 +9,7 @@ const {
 ---
 <section class="xp" aria-label="Notre expérience">
   <div class="xp__texte">
-    <h2>{titre}</h2>
+    <p class="xp__titre">{titre}</p>
     <p>{texte}</p>
   </div>
   <ul class="xp__chiffres">
@@ -20,7 +20,7 @@ const {
 <style>
   .xp { display: grid; gap: 1.6rem; align-items: center; padding: clamp(1.6rem, 4vw, 2.4rem); border-radius: var(--rayon-photo); background: var(--blanc); border-left: 5px solid var(--rouge); box-shadow: var(--ombre); }
   @media (min-width: 60rem) { .xp { grid-template-columns: 1fr 1.1fr; } }
-  .xp h2 { margin: 0 0 0.6rem; font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.8rem); }
+  .xp__titre { font-family: var(--serif); font-weight: 650; line-height: 1.25; color: var(--encre); margin: 0 0 0.6rem !important; font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.8rem); }
   .xp p { margin: 0; color: var(--gris); }
   .xp__chiffres { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
   .xp__chiffres li { display: flex; flex-direction: column; gap: 0.2rem; }

@@ -8,6 +8,8 @@ const conseils = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/conseils' }),
   schema: z.object({
     titre: z.string().max(110),
+    // Titre court pour Google (balise title), le titre long reste le H1
+    titreSeo: z.string().max(65).optional(),
     description: z.string().min(80).max(165),
     categorie: z.enum(['particuliers', 'professionnels', 'epargne-retraite', 'entreprises']),
     auteur: z.enum(['cedric-couralet', 'sebastien-baurain', 'chloe-bouyssou']),
@@ -32,6 +34,8 @@ const produits = defineCollection({
     ordre: z.number(),
     // Carte de la page univers
     nom: z.string().max(40),
+    // Expression recherchée avec son article : « l'assurance auto », « la prévoyance »
+    sujet: z.string(),
     accroche: z.string().max(140),
     // Page produit
     titre: z.string().max(70),

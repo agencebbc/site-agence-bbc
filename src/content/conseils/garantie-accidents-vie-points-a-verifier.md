@@ -1,5 +1,6 @@
 ---
 titre: "Garantie des accidents de la vie : les 5 points qu'un agent vérifie avant de vous la conseiller"
+titreSeo: "Garantie des accidents de la vie : 5 points à vérifier"
 description: "Seuil d'intervention, plafond, personnes assurées, préjudices couverts, expertise : les points qu'un agent général vérifie dans une garantie des accidents de la vie."
 categorie: particuliers
 auteur: chloe-bouyssou

@@ -1,5 +1,6 @@
 ---
 titre: "Assurance auto : les conseils d'un agent général pour être bien couvert sans payer pour rien"
+titreSeo: "Assurance auto : les conseils d'un agent pour être bien couvert"
 description: "Formule, conducteur, franchise, sinistre : les réflexes qu'un agent général d'assurance applique pour bien assurer une voiture. Conseils de l'agence BBC à Narbonne."
 categorie: particuliers
 auteur: cedric-couralet

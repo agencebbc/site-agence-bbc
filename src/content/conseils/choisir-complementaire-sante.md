@@ -1,5 +1,6 @@
 ---
 titre: "Complémentaire santé : comment la choisir selon vos vraies dépenses, la méthode de l'agence"
+titreSeo: "Bien choisir sa complémentaire santé : la méthode d'un agent"
 description: "Lire un tableau de garanties, 100 % Santé, devis avant un soin, changement de contrat : la méthode d'un agent général pour choisir sa complémentaire santé."
 categorie: particuliers
 auteur: chloe-bouyssou

@@ -1,6 +1,7 @@
 ---
 univers: particuliers
 ordre: 7
+sujet: "la garantie des accidents de la vie"
 nom: "Garantie des accidents de la vie"
 accroche: "Chute, accident domestique, de sport ou de loisirs : l'indemnisation de votre famille quand personne n'est responsable."
 titre: "Garantie des accidents de la vie (GAV) à Narbonne"
@@ -66,7 +67,7 @@ Les accidents de la vie courante, à la maison, au sport, en vacances, sont bien
 
 La GAV comble ce vide : elle indemnise la victime ou sa famille **comme si un responsable existait**.
 
-## Que regarder dans un contrat ?
+## Que regarder dans un contrat GAV ?
 
 Trois critères font la différence :
 
@@ -74,10 +75,10 @@ Trois critères font la différence :
 2. **Le plafond.** Les contrats labellisés prévoient au moins 1 million d'euros par victime. Un handicap lourd peut coûter davantage sur toute une vie.
 3. **Les personnes assurées.** Formule individuelle, couple ou famille : vérifiez que chacun est bien nommé.
 
-## Comment se passe l'indemnisation ?
+## Comment se passe l'indemnisation d'un accident de la vie ?
 
 Après l'accident, vous le déclarez à l'agence. Une fois l'état de santé stabilisé, ce qu'on appelle la consolidation, un médecin expert évalue les séquelles. L'assureur fait alors une offre d'indemnisation qui reprend chaque préjudice : revenus perdus, frais futurs, souffrances, préjudice esthétique, préjudice d'agrément. Vous pouvez vous faire assister par votre propre médecin conseil.
 
-## Pourquoi passer par l'agence ?
+## Pourquoi confier votre garantie des accidents de la vie à l'agence BBC de Narbonne ?
 
 Parce que la GAV est souvent la grande absente des contrats familiaux, alors qu'elle protège contre les accidents les plus courants. Nous la mettons en regard de votre [assurance habitation](/particuliers/assurance-habitation/) et de votre [prévoyance](/particuliers/prevoyance/), pour éviter les doublons comme les trous de garantie. Pour en parler, [demandez un rappel](/contact/?sujet=particuliers).

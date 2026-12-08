@@ -1,6 +1,7 @@
 ---
 univers: particuliers
 ordre: 5
+sujet: "la complémentaire santé"
 nom: "Complémentaire santé"
 accroche: "Une mutuelle à la mesure de votre famille : hospitalisation, optique, dentaire, audition, médecines douces."
 titre: "Complémentaire santé (mutuelle) à Narbonne"
@@ -66,7 +67,7 @@ conseils:
 
 L'Assurance maladie ne rembourse qu'une partie de vos frais de santé. La complémentaire prend en charge tout ou partie du reste : le ticket modérateur, le forfait journalier à l'hôpital, les dépassements d'honoraires de certains spécialistes, et surtout les postes peu remboursés que sont l'optique, le dentaire et l'audition.
 
-## Comment choisir le bon niveau de garanties ?
+## Comment choisir le bon niveau de complémentaire santé ?
 
 Plutôt que de comparer des pourcentages, nous partons de vos dépenses :
 
@@ -77,7 +78,7 @@ Plutôt que de comparer des pourcentages, nous partons de vos dépenses :
 
 Nous vous expliquons comment lire un tableau de garanties exprimé « en % de la base de remboursement » : 200 % de la base, par exemple, ne veut pas dire que vous êtes remboursé deux fois la dépense.
 
-## Le 100 % Santé et le contrat responsable
+## Complémentaire santé : le 100 % Santé et le contrat responsable
 
 La grande majorité des contrats sont dits **responsables** : ils respectent un cahier des charges fixé par la loi, en échange d'une fiscalité allégée. Ils donnent accès au **100 % Santé** : des lunettes, des couronnes et bridges, des dentiers et des aides auditives sans reste à charge. Vous restez libre de choisir un équipement à tarif libre, remboursé selon votre contrat.
 
@@ -85,6 +86,6 @@ La grande majorité des contrats sont dits **responsables** : ils respectent un 
 
 Oui. Depuis le 1er décembre 2020, un contrat individuel peut être résilié à tout moment après un an, sans frais. La résiliation prend effet un mois après la réception de votre demande. Changer de contrat ne doit pas vous faire perdre de vue les délais d'attente éventuels du nouveau contrat : nous les vérifions avec vous.
 
-## Pourquoi passer par l'agence ?
+## Pourquoi confier votre complémentaire santé à l'agence BBC de Narbonne ?
 
 Parce que nous regardons votre situation dans son ensemble : la santé, mais aussi la prévoyance, l'[assurance de prêt](/particuliers/assurance-emprunteur/) et la retraite. Pour un comparatif de votre contrat actuel, [demandez un rendez-vous](/contact/?sujet=particuliers) et apportez votre tableau de garanties.

@@ -1,6 +1,7 @@
 ---
 univers: particuliers
 ordre: 2
+sujet: "l'assurance moto et scooter"
 nom: "Assurance moto et scooter"
 accroche: "Scooter du quotidien, moto de balade ou 125 : la bonne formule et l'équipement du pilote bien couvert."
 titre: "Assurance moto et scooter à Narbonne"
@@ -62,11 +63,11 @@ sources:
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F2655
 ---
 
-## L'assurance deux-roues est-elle obligatoire ?
+## L'assurance moto et scooter est-elle obligatoire ?
 
 Oui, pour tout deux-roues à moteur : cyclomoteur, scooter, 125, moto. Le minimum légal est la **responsabilité civile**, qui indemnise les dommages causés aux autres. Comme pour une voiture, rouler sans assurance est un délit, et l'obligation vaut aussi quand le véhicule est remisé.
 
-## Quelles garanties regarder en priorité ?
+## Quelles garanties regarder en priorité sur une assurance moto ?
 
 À moto, ce n'est pas la carrosserie qui prend les coups, c'est le pilote. Nous vous conseillons de vérifier en premier :
 
@@ -80,7 +81,7 @@ Le casque homologué et attaché est obligatoire pour le conducteur et le passag
 
 Depuis le 15 avril 2024, les deux-roues, trois-roues et quadricycles à moteur passent un contrôle technique périodique. La date du premier contrôle dépend de l'année de première immatriculation : pensez à vérifier où en est le vôtre, et à garder le procès-verbal.
 
-## Scooter, 125 ou grosse cylindrée : un contrat à votre mesure
+## Scooter, 125 ou grosse cylindrée : une assurance moto à votre mesure à Narbonne
 
 Un scooter qui fait chaque jour le trajet vers le centre de Narbonne n'a pas les mêmes besoins qu'une moto sortie le week-end vers les Corbières ou la route des Pyrénées. Nous adaptons la formule à votre kilométrage, à votre lieu de stationnement et à votre expérience.
 

@@ -119,21 +119,25 @@ export const liste = (l: string[], sep = ' et ') => (l.length < 2 ? l.join('') :
 export const CATEGORIES = {
   particuliers: {
     titre: 'Particuliers',
+    page: '/particuliers/',
     accroche: 'Auto, habitation, santé, assurance emprunteur',
     photo: 'cles',
   },
   professionnels: {
     titre: 'Professionnels et indépendants',
+    page: '/entreprises/',
     accroche: 'Artisans, commerçants, professions libérales : protection, prévoyance, retraite',
     photo: 'atelier',
   },
   'epargne-retraite': {
     titre: 'Patrimoine, épargne et retraite',
+    page: '/patrimoine/',
     accroche: 'Assurance vie, PER, transmission',
     photo: 'couple',
   },
   entreprises: {
     titre: 'Entreprises',
+    page: '/entreprises/',
     accroche: 'Flotte, dommages, responsabilité civile, santé et prévoyance collectives',
     photo: 'chantier',
   },

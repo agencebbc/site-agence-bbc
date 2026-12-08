@@ -1,6 +1,7 @@
 ---
 univers: particuliers
 ordre: 6
+sujet: "la prévoyance"
 nom: "Prévoyance"
 accroche: "Protéger vos revenus et vos proches en cas d'arrêt de travail, d'invalidité ou de décès."
 titre: "Prévoyance individuelle à Narbonne"
@@ -65,13 +66,13 @@ La Sécurité sociale verse des indemnités journalières en cas d'arrêt de tra
 
 La prévoyance comble cet écart. Elle ne sert pas à soigner : elle sert à **maintenir le niveau de vie** du foyer quand les revenus baissent ou disparaissent.
 
-## Salarié, indépendant, sans activité : qui est concerné ?
+## Salarié, indépendant : qui a besoin d'une prévoyance ?
 
 - **Les salariés** bénéficient souvent d'un contrat collectif via leur employeur. Le niveau est très variable d'une entreprise à l'autre : il faut le vérifier.
 - **Les travailleurs indépendants**, artisans, commerçants, professions libérales, viticulteurs, sont les plus exposés. Leurs droits de base sont plus faibles et l'activité a ses propres charges. Notre article sur la [prévoyance et la retraite des indépendants](/conseils/tns-per-prevoyance-madelin/) détaille le cadre fiscal.
 - **Les parents de jeunes enfants** et les **emprunteurs** ont tout intérêt à regarder le capital décès et la rente éducation.
 
-## Comment construire un bon contrat ?
+## Comment construire un bon contrat de prévoyance ?
 
 Nous partons de trois questions simples :
 
@@ -85,6 +86,6 @@ La réponse donne le montant des indemnités, la durée de franchise et le nivea
 
 L'[assurance emprunteur](/particuliers/assurance-emprunteur/) protège la banque : elle rembourse le crédit. La prévoyance protège votre famille : elle verse des revenus et un capital à vos proches. Les deux se complètent, et nous les étudions ensemble.
 
-## Pourquoi passer par l'agence ?
+## Pourquoi confier votre prévoyance à l'agence BBC de Narbonne ?
 
 Parce qu'un contrat de prévoyance se conçoit à partir de votre situation, et qu'il doit évoluer avec elle : naissance, achat immobilier, création d'entreprise, départ à la retraite. Nous faisons le point avec vous, puis régulièrement. Pour un bilan, [demandez un rendez-vous](/contact/?sujet=particuliers).
