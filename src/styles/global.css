@@ -1,17 +1,18 @@
-/* Palette de la marque Agence BBC : bleu du blason, rouge de l'esperluette,
-   et pierre blonde de Fontfroide pour les fonds. */
+/* Couleurs de la charte graphique officielle de l'Agence BBC (design system « Agence BBC — Assurance & Banque ») :
+   bbc-bleu #313b8c, bbc-rouge #e62c2e, bbc-gris #a6a6a6, anthracite #232328. Codes à utiliser sans altération. */
 :root {
-  --encre: #172456;
-  --robine: #2a449c;
-  --robine-fonce: #1f3479;
-  --robine-clair: #e7ebf7;
-  --fond: #f8f9fc;
+  --encre: #232328;
+  --robine: #313b8c;
+  --robine-fonce: #262e6e;
+  --robine-clair: #eaebf4;
+  --fond: #f7f7f9;
   --blanc: #ffffff;
   --sable: #efe9df;
-  --pierre: #d9deea;
-  --gris: #545d75;
-  --or: #ef4043;
-  --rouge: #ef4043;
+  --pierre: #dcdde6;
+  --gris: #5a5c66;
+  --or: #e62c2e;
+  --rouge: #e62c2e;
+  --bbc-gris: #a6a6a6;
   --salin: #f3ddd8;
   --salin-trait: #c9897e;
 
@@ -23,7 +24,7 @@
   --gouttiere: clamp(1rem, 4vw, 2.5rem);
   --rayon: 8px;
   --rayon-photo: 20px;
-  --ombre: 0 18px 40px -22px rgba(23, 36, 86, 0.45);
+  --ombre: 0 18px 40px -22px rgba(35, 35, 40, 0.45);
 }
 
 *,
@@ -124,7 +125,7 @@ img { max-width: 100%; height: auto; display: block; }
 .bandeau__photo img { width: 100%; height: 100%; object-fit: cover; }
 .bandeau::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(100deg, rgba(23, 36, 86, 0.9) 0%, rgba(23, 36, 86, 0.72) 45%, rgba(23, 36, 86, 0.25) 100%);
+  background: linear-gradient(100deg, rgba(35, 35, 40, 0.9) 0%, rgba(35, 35, 40, 0.72) 45%, rgba(35, 35, 40, 0.25) 100%);
 }
 .bandeau__texte { position: relative; z-index: 1; padding-block: clamp(4rem, 10vw, 7.5rem) clamp(3rem, 7vw, 5rem); }
 .bandeau h1 { color: var(--blanc); max-width: 20ch; }

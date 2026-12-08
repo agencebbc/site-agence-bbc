@@ -37,9 +37,9 @@ const donnees = [schemaAgence(site), ...jsonLd];
     <meta property="og:title" content={titre} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonique} />
-    <meta name="theme-color" content="#172456" />
-    <link rel="icon" href="/img/logo-blason.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/img/logo-blason.png" />
+    <meta name="theme-color" content="#313b8c" />
+    <link rel="icon" href="/img/picto.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Résumé du site pour les assistants IA" />
     {donnees.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}

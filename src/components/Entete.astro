@@ -14,12 +14,8 @@ const actif = (href: string) => chemin.startsWith(href);
 ---
 <header class="entete">
   <div class="conteneur entete__barre">
-    <a class="marque" href="/" aria-label={`${AGENCE.nom}, accueil`}>
-      <img class="marque__logo" src="/img/logo-blason.png" alt="" width="285" height="279" />
-      <span class="marque__textes">
-        <span class="marque__nom">Agence BBC</span>
-        <span class="marque__sous">Assurance <span class="esperluette">&amp;</span> Banque</span>
-      </span>
+    <a class="marque" href="/" aria-label={`${AGENCE.nom} : accueil`}>
+      <img class="marque__logo" src="/img/logo-h.svg" alt={AGENCE.nom} width="1380" height="384" />
     </a>
 
     <nav class="nav" aria-label="Navigation principale">
@@ -49,11 +45,8 @@ const actif = (href: string) => chemin.startsWith(href);
   }
   .entete__barre { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.4rem; }
   .marque { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--encre); }
-  .marque__textes { display: flex; flex-direction: column; line-height: 1.1; }
-  .marque__logo { height: 2.9rem; width: auto; flex: none; }
-  .marque__nom { font-family: var(--serif); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em; color: var(--robine); }
-  .marque__sous { font-size: 0.82rem; color: var(--encre); margin-top: 0.1rem; }
-  .esperluette { color: var(--rouge); font-weight: 700; }
+  .marque__logo { height: 3.1rem; width: auto; flex: none; }
+  @media (min-width: 74rem) { .marque__logo { height: 3.6rem; } }
 
   .nav { display: none; align-items: center; gap: 1.2rem; font-weight: 550; font-size: 0.98rem; }
   .nav a { color: var(--encre); text-decoration: none; padding-block: 0.4rem; border-bottom: 2px solid transparent; }
@@ -72,7 +65,7 @@ const actif = (href: string) => chemin.startsWith(href);
   .menu summary::-webkit-details-marker { display: none; }
   .menu__panneau {
     position: absolute; right: 0; top: calc(100% + 0.6rem); width: min(19rem, calc(100vw - 2rem));
-    background: var(--blanc); border-radius: var(--rayon-photo); box-shadow: 0 20px 50px -20px rgba(23, 36, 86, 0.5);
+    background: var(--blanc); border-radius: var(--rayon-photo); box-shadow: 0 20px 50px -20px rgba(35, 35, 40, 0.5);
     padding: 0.8rem; display: flex; flex-direction: column;
   }
   .menu__panneau a:not(.bouton) {

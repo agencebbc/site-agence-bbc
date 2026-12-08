@@ -28,11 +28,12 @@ export const AGENCE = {
   telephoneIntl: '+33468410312',
   email: A_COMPLETER,
   horaires: {
-    texte: typo('Du lundi au vendredi, de 9 h à 12 h 30 et de 14 h à 18 h'),
+    texte: typo('Du lundi au vendredi, de 9 h à 12 h et de 14 h à 17 h 30 (le jeudi matin à partir de 10 h). Le samedi matin sur rendez-vous'),
     jours: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     plages: [
-      { ouvre: '09:00', ferme: '12:30' },
-      { ouvre: '14:00', ferme: '18:00' },
+      { jours: ['Monday', 'Tuesday', 'Wednesday', 'Friday'], ouvre: '09:00', ferme: '12:00' },
+      { jours: ['Thursday'], ouvre: '10:00', ferme: '12:00' },
+      { jours: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], ouvre: '14:00', ferme: '17:30' },
     ],
   },
   google: {
