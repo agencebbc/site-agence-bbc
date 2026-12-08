@@ -6,6 +6,7 @@ import { PHOTOS } from '../data/photos';
   <div class="conteneur page prose">
     <h1>Crédits photos</h1>
     <p>Les photographies de ce site sont publiées sous la <a href="https://unsplash.com/license" rel="noopener">licence Unsplash</a>. Merci à leurs auteurs.</p>
+    <p>L’image d’accueil (repas de famille sous un olivier) est une illustration créée par intelligence artificielle pour l’agence : les personnes représentées n’existent pas.</p>
     <ul>
       {Object.values(PHOTOS).map((p) => <li>{p.alt} : <a href={p.page} rel="noopener">{p.auteur}</a></li>)}
     </ul>

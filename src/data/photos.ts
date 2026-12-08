@@ -18,12 +18,6 @@ export const PHOTOS = {
     auteur: 'Land O’Lakes, Inc.',
     page: 'https://unsplash.com/photos/m9cBmbOQCmQ',
   },
-  familleJardin: {
-    id: 'photo-1761839258657-457dda39b5cc',
-    alt: 'Une famille réunie dans un jardin en été',
-    auteur: 'Land O’Lakes, Inc.',
-    page: 'https://unsplash.com/photos/p6wuN_3Wwqs',
-  },
   grandMere: {
     id: 'photo-1758874959820-56eb362040e5',
     alt: 'Une grand-mère et sa petite-fille partagent le petit-déjeuner en riant',
