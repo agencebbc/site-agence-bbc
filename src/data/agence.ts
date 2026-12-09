@@ -60,8 +60,9 @@ export const AGENCE = {
     statut: "Agents généraux d'assurance et intermédiaires en assurance exerçant une activité de courtage",
     orias: ['21006184', '24003571', '26013273'], // le dernier : Chloé Bouyssou
     structure: "SPEC Baurain & Couralet (société en participation d'exercice conjoint)",
-    siren: A_COMPLETER,
-    iobsp: A_COMPLETER,
+    siren: '106\u00a0067\u00a0838',
+    siret: '106\u00a0067\u00a0838\u00a000016',
+    iobsp: "immatriculation au registre de l'ORIAS sous les numéros ci-dessus",
     mediateur: {
       nom: "La Médiation de l'Assurance",
       adresse: 'TSA 50110, 75441 Paris Cedex 09',
@@ -74,7 +75,7 @@ export const AGENCE = {
   },
   hebergeur: {
     nom: 'Netlify, Inc.',
-    adresse: `101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis ${A_COMPLETER}`,
+    adresse: '101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis',
     site: 'https://www.netlify.com',
   },
   directeurPublication: 'Cédric Couralet',
