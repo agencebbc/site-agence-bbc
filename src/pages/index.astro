@@ -82,7 +82,7 @@ const etapes = [
         <span class="hero__domaines">Votre agence d’assurance à Narbonne<span class="hero__sep"> · </span><span class="hero__metiers">Particuliers, patrimoine, entreprises</span></span>
       </h1>
       <p class="hero__chapo">
-        <span class="hero__agents">{Object.values(AUTEURS).map((p) => <span>{p.nom}</span>)}</span>
+        <span class="hero__agents">{['chloe-bouyssou', 'sebastien-baurain', 'cedric-couralet'].map((id) => <span>{AUTEURS[id].nom}</span>)}</span>
         Vos trois agents généraux vous connaissent. Le jour où il se passe quelque chose, c’est nous que vous appelez.
       </p>
       <div class="actions">
