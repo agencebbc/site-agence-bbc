@@ -5,7 +5,7 @@ import Image from '../components/Image.astro';
 import Fleche from '../components/Fleche.astro';
 import CarteArticle from '../components/CarteArticle.astro';
 import Avis from '../components/Avis.astro';
-import { AGENCE, NOMS_AGENTS } from '../data/agence';
+import { AGENCE, NOMS_AGENTS, AUTEURS } from '../data/agence';
 import type { CleePhoto } from '../data/photos';
 
 const articles = (await getCollection('conseils', ({ data }) => !data.brouillon))
@@ -82,7 +82,8 @@ const etapes = [
         <span class="hero__domaines">Votre agence d’assurance à Narbonne<span class="hero__sep"> · </span><span class="hero__metiers">Particuliers, patrimoine, entreprises</span></span>
       </h1>
       <p class="hero__chapo">
-        Trois agents généraux qui vous connaissent. Le jour où il se passe quelque chose, c’est nous que vous appelez.
+        <span class="hero__agents">{Object.values(AUTEURS).map((p) => <span>{p.nom}</span>)}</span>
+        Vos trois agents généraux vous connaissent. Le jour où il se passe quelque chose, c’est nous que vous appelez.
       </p>
       <div class="actions">
         <a class="bouton bouton--blanc" href="/contact/">Prendre rendez-vous</a>
@@ -264,6 +265,8 @@ const etapes = [
     display: inline-block; margin-top: 1.4rem; padding-top: 0.9rem; border-top: 3px solid var(--rouge);
     font-family: var(--sans); font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1.05rem); font-weight: 600; letter-spacing: 0.02em; color: var(--blanc);
   }
+  .hero__agents { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.7rem; font-family: var(--serif); font-size: 1.3em; font-weight: 650; color: var(--blanc); line-height: 1.25; }
+  .hero__agents span { padding-left: 0.8rem; border-left: 3px solid var(--rouge); }
   .hero__chapo { max-width: 50ch; font-size: clamp(1.08rem, 1rem + 0.4vw, 1.28rem); color: #eef0fa; margin-bottom: 1.8rem; }
   .preuves-bande { padding-block: 2.6rem 0.5rem; }
   .preuves { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem 2rem; color: var(--gris); font-size: 0.95rem; }
