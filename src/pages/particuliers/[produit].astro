@@ -8,7 +8,7 @@ import Rdv from '../../components/Rdv.astro';
 import Questionnaire from '../../components/Questionnaire.astro';
 import CarteArticle from '../../components/CarteArticle.astro';
 import Experience from '../../components/Experience.astro';
-import { QUESTIONNAIRES } from '../../data/questionnaires';
+import { questionnaire } from '../../data/questionnaires';
 import { PHOTOS, urlPhoto, type CleePhoto } from '../../data/photos';
 import { idAgence, schemaFilAriane } from '../../data/schema';
 import { AGENCE } from '../../data/agence';
@@ -132,7 +132,7 @@ const jsonLd = [
   </section>
 
   <section class="section section--bleu">
-    <div class="conteneur"><Questionnaire q={QUESTIONNAIRES.particuliers} /></div>
+    <div class="conteneur"><Questionnaire q={questionnaire(slug(produit))} /></div>
   </section>
 
   <section class="section">

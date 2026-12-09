@@ -1,11 +1,13 @@
 ---
 // Questionnaire pas à pas qui aboutit à une demande de rappel (Netlify Forms).
+// - Questions conditionnelles (`si`) : sautées, et leurs champs désactivés, si la condition n'est pas remplie.
+// - Dernière étape commune : coordonnées complètes, puis consentement.
 // Sans JavaScript, toutes les questions s'affichent à la suite et le formulaire fonctionne quand même.
 import type { Questionnaire } from '../data/questionnaires';
 interface Props { q: Questionnaire }
 const { q } = Astro.props;
-const total = q.questions.length + 1;
 const id = q.nom;
+const SOURCES = ['Recherche Google', 'Recommandation d’un proche', 'Réseaux sociaux', 'Réseau professionnel (BNI, club…)', 'Je suis déjà client', 'Autre'];
 ---
 <section class="qz" id="devis" aria-labelledby={`${id}-titre`}>
   <div class="qz__tete">
@@ -18,17 +20,23 @@ const id = q.nom;
   <form class="qz__form" name={q.nom} method="POST" action="/contact/merci/" data-netlify="true" netlify-honeypot="site-web" data-qz>
     <input type="hidden" name="form-name" value={q.nom} />
     <input type="hidden" name="page" value={Astro.url.pathname} />
+    <input type="hidden" name="produit" value={q.produit ?? q.titre} />
     <p class="qz__piege"><label>Ne pas remplir : <input name="site-web" tabindex="-1" autocomplete="off" /></label></p>
 
     {q.questions.map((qu, i) => (
-      <fieldset class="qz__etape" data-etape={i}>
+      <fieldset
+        class="qz__etape"
+        data-etape={i}
+        data-type={qu.type}
+        data-si={qu.si ? JSON.stringify(qu.si) : undefined}
+      >
         <legend>{qu.question}</legend>
         {qu.aide && <p class="qz__aide">{qu.aide}</p>}
         {qu.type === 'choix' && (
           <div class="qz__options">
             {qu.options.map((o) => (
               <label class="qz__option">
-                <input type="radio" name={qu.nom} value={o} required />
+                <input type="radio" name={qu.nom} value={o} required={!qu.si} />
                 <span>{o}</span>
               </label>
             ))}
@@ -45,11 +53,24 @@ const id = q.nom;
           </div>
         )}
         {qu.type === 'texte' && (
-          <div class="qz__champs">
+          <div class="qz__champs qz__champs--grille">
             {qu.champs.map((c) => (
               <label class="qz__champ">
-                <span>{c.label}</span>
-                <input name={c.nom} required={c.requis} placeholder={c.placeholder} />
+                <span>{c.label}{!c.requis && c.type !== undefined && !c.label.includes('facultatif') && <em> (facultatif)</em>}</span>
+                <span class={c.unite ? 'qz__unite' : undefined} data-unite={c.unite}>
+                  <input
+                    name={c.nom}
+                    type={c.type ?? 'text'}
+                    required={c.requis && !qu.si}
+                    placeholder={c.placeholder}
+                    min={c.min}
+                    max={c.max}
+                    step={c.type === 'number' ? 'any' : undefined}
+                    inputmode={c.type === 'number' ? 'decimal' : undefined}
+                    autocomplete={c.autocomplete ?? 'off'}
+                    maxlength={c.type === 'number' || c.type === 'date' ? undefined : 120}
+                  />
+                </span>
               </label>
             ))}
           </div>
@@ -61,12 +82,29 @@ const id = q.nom;
       </fieldset>
     ))}
 
-    <fieldset class="qz__etape" data-etape={q.questions.length}>
-      <legend>Comment vous recontacter ?</legend>
-      <div class="qz__champs">
-        <label class="qz__champ"><span>Nom et prénom</span><input name="nom" autocomplete="name" required /></label>
+    <fieldset class="qz__etape qz__etape--contact" data-etape={q.questions.length} data-type="contact">
+      <legend>Vos coordonnées</legend>
+      <p class="qz__aide">Pour vous rappeler et vous adresser votre proposition.</p>
+      <div class="qz__options qz__options--ligne qz__options--civilite">
+        {['Madame', 'Monsieur'].map((o) => (
+          <label class="qz__option"><input type="radio" name="civilite" value={o} /><span>{o}</span></label>
+        ))}
+      </div>
+      <div class="qz__champs qz__champs--grille">
+        <label class="qz__champ"><span>Prénom</span><input name="prenom" autocomplete="given-name" required maxlength="60" /></label>
+        <label class="qz__champ"><span>Nom</span><input name="nom" autocomplete="family-name" required maxlength="60" /></label>
         <label class="qz__champ"><span>Téléphone</span><input name="telephone" type="tel" autocomplete="tel" required pattern="[0-9 +.()\-]{10,20}" title="Numéro de téléphone, par exemple 06 41 22 87 15" maxlength="20" /></label>
-        <label class="qz__champ"><span>E-mail <em>(facultatif)</em></span><input name="email" type="email" autocomplete="email" maxlength="120" /></label>
+        <label class="qz__champ"><span>E-mail</span><input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
+        <label class="qz__champ qz__champ--large"><span>Adresse <em>(facultatif)</em></span><input name="adresse" autocomplete="street-address" maxlength="150" /></label>
+        <label class="qz__champ"><span>Code postal</span><input name="code-postal" autocomplete="postal-code" inputmode="numeric" required pattern="[0-9]{5}" title="Code postal à 5 chiffres, par exemple 11100" maxlength="5" placeholder="11100" /></label>
+        <label class="qz__champ"><span>Commune</span><input name="commune" autocomplete="address-level2" required maxlength="80" placeholder="Narbonne" /></label>
+        <label class="qz__champ qz__champ--large"><span>Comment avez-vous connu l’agence ? <em>(facultatif)</em></span>
+          <select name="source">
+            <option value="">Choisir…</option>
+            {SOURCES.map((o) => <option value={o}>{o}</option>)}
+          </select>
+        </label>
+        <label class="qz__champ qz__champ--large"><span>Une précision à nous donner ? <em>(facultatif)</em></span><textarea name="precisions" rows="3" maxlength="1000" placeholder="Contrat actuel, date souhaitée, question particulière…"></textarea></label>
       </div>
       <p class="qz__sous-legende">Quand préférez-vous être rappelé ?</p>
       <div class="qz__options qz__options--ligne">
@@ -76,17 +114,17 @@ const id = q.nom;
       </div>
       <label class="qz__consentement">
         <input type="checkbox" name="consentement" value="oui" required />
-        <span>J’accepte que l’agence utilise ces informations pour me recontacter au sujet de ma demande. <a href="/confidentialite/">Confidentialité</a></span>
+        <span>J’accepte que l’agence utilise ces informations pour étudier ma demande et me recontacter à son sujet. <a href="/confidentialite/">Confidentialité</a></span>
       </label>
       <div class="qz__nav">
         <button type="button" class="qz__retour" data-retour>Retour</button>
-        <button type="submit" class="bouton">Être rappelé</button>
+        <button type="submit" class="bouton">Recevoir ma proposition</button>
       </div>
     </fieldset>
   </form>
 </section>
 
-<script is:inline define:vars={{ total }}>
+<script is:inline>
   document.querySelectorAll('[data-qz]').forEach(function (form) {
     var racine = form.closest('.qz');
     var etapes = Array.prototype.slice.call(form.querySelectorAll('.qz__etape'));
@@ -95,11 +133,37 @@ const id = q.nom;
     var courant = 0;
     racine.classList.add('qz--actif');
 
+    // Réponses cochées pour un nom de champ (choix ou multi).
+    function reponses(nom) {
+      return Array.prototype.map.call(form.querySelectorAll('input[name="' + nom + '"]:checked'), function (i) { return i.value; });
+    }
+    // Une étape s'applique-t-elle, compte tenu des réponses déjà données ?
+    function applicable(n) {
+      var si = etapes[n].getAttribute('data-si');
+      if (!si) return true;
+      var c = JSON.parse(si);
+      return reponses(c.nom).some(function (v) { return c.valeurs.indexOf(v) >= 0; });
+    }
+    // Désactive les champs des étapes sautées : ni envoyés, ni bloquants à l'envoi.
+    function actualiser() {
+      etapes.forEach(function (e, i) {
+        var actif = applicable(i);
+        e.querySelectorAll('input, select, textarea').forEach(function (c) { c.disabled = !actif; });
+      });
+    }
+    function suivante(n, sens) {
+      var i = n + sens;
+      while (i > 0 && i < etapes.length - 1 && !applicable(i)) i += sens;
+      return Math.max(0, Math.min(i, etapes.length - 1));
+    }
     function montrer(n, focus) {
+      actualiser();
       courant = n;
       etapes.forEach(function (e, i) { e.hidden = i !== n; });
-      barre.style.width = Math.round(((n + 1) / total) * 100) + '%';
-      num.textContent = 'Étape ' + (n + 1) + ' sur ' + total;
+      var liste = etapes.map(function (_, i) { return i; }).filter(applicable);
+      var rang = liste.indexOf(n) + 1, total = liste.length;
+      barre.style.width = Math.round((rang / total) * 100) + '%';
+      num.textContent = 'Étape ' + rang + ' sur ' + total;
       if (focus) {
         var champ = etapes[n].querySelector('input:not([type=hidden]), select, textarea');
         if (champ) champ.focus({ preventScroll: true });
@@ -108,28 +172,36 @@ const id = q.nom;
       }
     }
     function valide(n) {
-      var champs = etapes[n].querySelectorAll('input, select, textarea');
+      var e = etapes[n];
+      // Choix unique d'une étape conditionnelle : une réponse est demandée
+      if (e.getAttribute('data-type') === 'choix' && !e.querySelector('input:checked')) {
+        var r = e.querySelector('input[type=radio]');
+        r.required = true; var ok = r.reportValidity(); r.required = false;
+        if (!ok) return false;
+      }
+      var champs = e.querySelectorAll('input, select, textarea');
       for (var i = 0; i < champs.length; i++) {
         if (!champs[i].checkValidity()) { champs[i].reportValidity(); return false; }
       }
       return true;
     }
     form.addEventListener('click', function (ev) {
-      if (ev.target.closest('[data-suivant]')) { if (valide(courant)) montrer(courant + 1, true); }
-      if (ev.target.closest('[data-retour]')) montrer(courant - 1, true);
+      if (ev.target.closest('[data-suivant]')) { if (valide(courant)) montrer(suivante(courant, 1), true); }
+      if (ev.target.closest('[data-retour]')) montrer(suivante(courant, -1), true);
     });
-    // Un choix unique fait passer à la question suivante.
+    // Un choix unique fait passer à la question suivante (pas dans l'étape des coordonnées).
     form.addEventListener('change', function (ev) {
       var t = ev.target;
-      if (t.type === 'radio' && t.name !== 'creneau' && courant < etapes.length - 1) {
-        setTimeout(function () { montrer(courant + 1, true); }, 220);
+      if (t.type === 'radio' && etapes[courant].getAttribute('data-type') === 'choix') {
+        setTimeout(function () { montrer(suivante(courant, 1), true); }, 220);
       }
     });
+    form.addEventListener('submit', actualiser);
     // Pré-sélection depuis l'adresse (?choix=Moto ou scooter)
     var pre = new URLSearchParams(location.search).get('choix');
     if (pre) {
       var r = form.querySelector('.qz__etape[data-etape="0"] input[value="' + pre.replace(/"/g, '') + '"]');
-      if (r) { r.checked = true; montrer(1, false); return; }
+      if (r) { r.checked = true; montrer(suivante(0, 1), false); return; }
     }
     montrer(0, false);
   });
@@ -178,12 +250,27 @@ const id = q.nom;
   .qz__options--ligne .qz__option span::before { display: none; }
 
   .qz__champs { display: grid; gap: 0.9rem; }
+  @media (min-width: 36rem) {
+    .qz__champs--grille { grid-template-columns: 1fr 1fr; }
+    .qz__champ--large { grid-column: 1 / -1; }
+  }
+  .qz__unite { position: relative; display: block; }
+  .qz__unite input { padding-right: 3.2rem; }
+  .qz__unite::after { content: attr(data-unite); position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--gris); font-weight: 600; pointer-events: none; }
+  .qz__options--civilite { grid-template-columns: repeat(2, minmax(0, 9rem)) !important; margin-bottom: 1rem; }
   .qz__champ { display: grid; gap: 0.35rem; font-weight: 600; }
   .qz__champ em { font-weight: 400; color: var(--gris); font-style: normal; }
   .qz__champ input {
     font: inherit; font-weight: 400; font-size: 1.05rem; padding: 0.85rem 1rem;
     border: 1.5px solid var(--pierre); border-radius: 12px; background: var(--fond); color: var(--encre);
   }
+  .qz__champ select, .qz__champ textarea {
+    font: inherit; font-weight: 400; font-size: 1.05rem; padding: 0.85rem 1rem; width: 100%;
+    border: 1.5px solid var(--pierre); border-radius: 12px; background: var(--fond); color: var(--encre);
+  }
+  .qz__champ textarea { resize: vertical; min-height: 5rem; }
+  .qz__champ input { width: 100%; min-width: 0; }
+  .qz__champ select:focus, .qz__champ textarea:focus,
   .qz__champ input:focus { border-color: var(--robine); background: var(--blanc); outline: none; box-shadow: 0 0 0 3px var(--robine-clair); }
   .qz__sous-legende { font-weight: 650; margin: 1.3rem 0 0.6rem; }
   .qz__consentement { display: flex; gap: 0.7rem; align-items: flex-start; margin-top: 1.3rem; font-size: 0.92rem; color: var(--gris); }
