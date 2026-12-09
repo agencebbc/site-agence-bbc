@@ -8,7 +8,7 @@ titre: "Assurance auto à Narbonne"
 description: "Assurance auto à Narbonne : responsabilité civile obligatoire, formules tiers ou tous risques, jeune conducteur, bonus-malus. Devis et conseil à l'agence BBC."
 chapo: "Au tiers ou tous risques, pour votre première voiture ou celle de toute la famille : une assurance auto choisie avec vous, et une agence qui répond quand vous avez un accident."
 photo: voiture
-misAJour: 2026-12-08
+misAJour: 2026-12-09
 essentiel:
   - "Tout véhicule terrestre à moteur qui circule doit être assuré au moins en responsabilité civile : c'est l'assurance « au tiers », qui indemnise les dommages que vous causez aux autres."
   - "Rouler sans assurance est un délit puni d'une amende pouvant aller jusqu'à 3 750 €, avec des peines complémentaires possibles (suspension du permis, confiscation du véhicule)."
@@ -31,6 +31,8 @@ garanties:
 faq:
   - q: "Quelle est l'assurance auto minimum obligatoire ?"
     r: "La responsabilité civile, dite assurance « au tiers ». Elle indemnise les dommages que votre véhicule cause aux autres. Elle ne couvre ni vos propres blessures si vous êtes responsable, ni les dégâts de votre voiture : pour cela, il faut ajouter la garantie du conducteur et des garanties dommages."
+  - q: "La carte verte existe-t-elle toujours ?"
+    r: "Non. Depuis le 1er avril 2024, la carte verte et le « papillon vert » collé sur le pare-brise sont supprimés. En cas de contrôle, les forces de l'ordre vérifient que votre véhicule est assuré en consultant le Fichier des véhicules assurés (FVA) à partir de sa plaque d'immatriculation. À la place, votre assureur vous remet un « Mémo véhicule assuré » à la souscription du contrat ou lors d'un changement de véhicule : il reprend les informations utiles pour remplir un constat et n'est pas renouvelé chaque année. Conservez-le dans la voiture ou sur votre téléphone. Pendant les 72 premières heures d'un nouveau contrat, le véhicule peut ne pas encore figurer dans le fichier : gardez alors sur vous le document remis par l'agence, à présenter en cas de contrôle."
   - q: "Au tiers ou tous risques : que choisir ?"
     r: "Tout dépend de la valeur de la voiture et de votre capacité à la remplacer. Pour un véhicule récent ou financé à crédit, une formule tous risques est souvent pertinente. Pour une voiture ancienne de faible valeur, une formule au tiers enrichie (vol, incendie, bris de glace) peut suffire. Nous comparons les deux avec vous."
   - q: "Qu'est-ce qu'un jeune conducteur pour l'assureur ?"
@@ -59,6 +61,10 @@ sources:
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F2655
   - titre: "Service-public.fr — Assurance auto : jeune conducteur et surprime"
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F2663
+  - titre: "Service-public.fr — La carte verte d'assurance automobile est supprimée à partir du 1er avril 2024"
+    url: https://www.service-public.gouv.fr/particuliers/actualites/A17230
+  - titre: "economie.gouv.fr — Assurance automobile : suppression de la carte verte au 1er avril 2024"
+    url: https://www.economie.gouv.fr/actualites/assurance-automobile-suppression-de-la-carte-verte-au-1er-avril-2024
   - titre: "Service-public.fr — Amende en cas de conduite sans assurance"
     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F34829
   - titre: "Code de la route, article L324-2 (défaut d'assurance)"
