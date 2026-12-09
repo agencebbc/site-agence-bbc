@@ -1,0 +1,140 @@
+---
+// Vérification du téléphone et de l'e-mail dans tous les formulaires du site (contact et questionnaires).
+// - Téléphone : numéro français (fixe ou mobile, avec ou sans +33) ou international en +, mis en forme à la sortie du champ.
+// - E-mail : format valide, et suggestion de correction pour les fautes de frappe courantes (gmial.com → gmail.com…).
+// Sans JavaScript, les attributs pattern du HTML font une vérification de base.
+---
+<script is:inline>
+  (function () {
+    var DOMAINES = ['gmail.com', 'hotmail.com', 'hotmail.fr', 'outlook.com', 'outlook.fr', 'live.fr', 'yahoo.com', 'yahoo.fr',
+      'orange.fr', 'wanadoo.fr', 'free.fr', 'sfr.fr', 'neuf.fr', 'laposte.net', 'icloud.com', 'me.com', 'bbox.fr', 'aliceadsl.fr'];
+    var FAUTES = { 'gmail.fr': 'gmail.com', 'gmal.com': 'gmail.com', 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com',
+      'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'hotmal.fr': 'hotmail.fr', 'hotmial.fr': 'hotmail.fr', 'hotmail.con': 'hotmail.com',
+      'orange.com': 'orange.fr', 'oange.fr': 'orange.fr', 'wanado.fr': 'wanadoo.fr', 'wanadoo.com': 'wanadoo.fr', 'laposte.fr': 'laposte.net',
+      'yahoo.con': 'yahoo.com', 'icloud.fr': 'icloud.com', 'free.com': 'free.fr', 'sfr.com': 'sfr.fr' };
+
+    // Distance d'édition, pour repérer une faute de frappe sur un domaine connu.
+    function distance(a, b) {
+      var d = [], i, j;
+      for (i = 0; i <= a.length; i++) d[i] = [i];
+      for (j = 0; j <= b.length; j++) d[0][j] = j;
+      for (i = 1; i <= a.length; i++)
+        for (j = 1; j <= b.length; j++)
+        {
+          d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+      return d[a.length][b.length];
+    }
+
+    function analyseTelephone(brut) {
+      var v = brut.replace(/[\s.\-()\/]/g, '');
+      if (!v) return { ok: true, vide: true };
+      if (/^0033/.test(v)) v = '+33' + v.slice(4);
+      if (/^\+330/.test(v)) v = '+33' + v.slice(4);
+      var national = null;
+      if (/^\+33[1-9]\d{8}$/.test(v)) national = '0' + v.slice(3);
+      else if (/^0[1-9]\d{8}$/.test(v)) national = v;
+      if (national) {
+        if (/^0\d(\d)\1{7}$/.test(national) || /^0(?:123456789|612345678|987654321)$/.test(national))
+          return { ok: false, msg: 'Ce numéro ne semble pas valide. Vérifiez-le.' };
+        return { ok: true, format: national.replace(/(\d{2})(?=\d)/g, '$1 ').trim() };
+      }
+      if (/^\+(?!33)[1-9]\d{7,14}$/.test(v)) return { ok: true, format: v };
+      if (/^\+33/.test(v)) return { ok: false, msg: 'Un numéro en +33 compte 9 chiffres après l’indicatif (ex. +33\u00a06\u00a041\u00a022\u00a087\u00a015).' };
+      if (/^0/.test(v)) return { ok: false, msg: 'Un numéro français compte 10 chiffres (ex. 06\u00a041\u00a022\u00a087\u00a015).' };
+      return { ok: false, msg: 'Indiquez un numéro français (06\u00a041\u00a022\u00a087\u00a015) ou international (+34\u00a0…).' };
+    }
+
+    function analyseEmail(brut) {
+      var v = brut.trim().toLowerCase();
+      if (!v) return { ok: true, vide: true };
+      if (!/^[a-z0-9._%+\-']+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(v) || /\.\./.test(v))
+        return { ok: false, msg: 'Cette adresse e-mail n’est pas valide (ex. prenom.nom@gmail.com).' };
+      var dom = v.split('@')[1], sugg = FAUTES[dom];
+      if (!sugg && DOMAINES.indexOf(dom) < 0) {
+        for (var i = 0; i < DOMAINES.length; i++) if (distance(dom, DOMAINES[i]) === 1) { sugg = DOMAINES[i]; break; }
+      }
+      return { ok: true, valeur: v, suggestion: sugg ? v.split('@')[0] + '@' + sugg : null };
+    }
+
+    function message(champ) {
+      var m = champ._vcMsg;
+      if (!m) {
+        m = document.createElement('p');
+        m.className = 'vc-msg';
+        m.id = (champ.id || champ.name) + '-' + Math.random().toString(36).slice(2, 7) + '-aide';
+        m.setAttribute('aria-live', 'polite');
+        champ.insertAdjacentElement('afterend', m);
+        champ.setAttribute('aria-describedby', m.id);
+        champ._vcMsg = m;
+      }
+      return m;
+    }
+    function erreur(champ, texte) {
+      champ.setCustomValidity(texte || '');
+      champ.toggleAttribute('aria-invalid', !!texte);
+      var m = message(champ);
+      m.className = 'vc-msg' + (texte ? ' vc-msg--erreur' : '');
+      m.textContent = texte || '';
+    }
+
+    function verifierTel(champ, final) {
+      var r = analyseTelephone(champ.value);
+      if (r.vide) return erreur(champ, '');
+      if (!r.ok) return erreur(champ, final ? r.msg : '');
+      erreur(champ, '');
+      if (final && r.format) champ.value = r.format;
+    }
+    function verifierEmail(champ, final) {
+      var r = analyseEmail(champ.value);
+      if (r.vide) return erreur(champ, '');
+      if (!r.ok) return erreur(champ, final ? r.msg : '');
+      erreur(champ, '');
+      if (final) champ.value = r.valeur;
+      if (final && r.suggestion) {
+        var m = message(champ);
+        m.textContent = 'Vouliez-vous dire ';
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'vc-sugg';
+        b.textContent = r.suggestion;
+        b.addEventListener('click', function () { champ.value = r.suggestion; erreur(champ, ''); champ.focus(); });
+        m.appendChild(b);
+        m.appendChild(document.createTextNode(' ?'));
+      }
+    }
+
+    document.querySelectorAll('form[data-netlify] input[name="telephone"]').forEach(function (c) {
+      c.setAttribute('inputmode', 'tel');
+      c.addEventListener('input', function () { verifierTel(c, false); });
+      c.addEventListener('blur', function () { verifierTel(c, true); });
+    });
+    document.querySelectorAll('form[data-netlify] input[name="email"]').forEach(function (c) {
+      c.setAttribute('autocapitalize', 'off');
+      c.setAttribute('spellcheck', 'false');
+      c.addEventListener('input', function () { verifierEmail(c, false); });
+      c.addEventListener('blur', function () { verifierEmail(c, true); });
+    });
+    // Dernier contrôle avant envoi (champ rempli par saisie automatique, sans sortie du champ).
+    document.querySelectorAll('form[data-netlify]').forEach(function (f) {
+      f.addEventListener('submit', function (ev) {
+        var t = f.querySelector('input[name="telephone"]'), e = f.querySelector('input[name="email"]');
+        if (t) verifierTel(t, true);
+        if (e) verifierEmail(e, true);
+        if (!f.checkValidity()) { ev.preventDefault(); f.reportValidity(); }
+      }, true);
+    });
+  })();
+</script>
+
+<style is:global>
+  .vc-msg { margin: 0.35rem 0 0; font-size: 0.88rem; font-weight: 500; color: var(--gris); min-height: 0; }
+  .vc-msg:empty { display: none; }
+  .vc-msg--erreur { color: #b3261e; font-weight: 600; }
+  input[aria-invalid] { border-color: #b3261e !important; }
+  .vc-sugg {
+    font: inherit; font-weight: 700; color: var(--robine); background: none; border: 0; padding: 0;
+    text-decoration: underline; cursor: pointer;
+  }
+</style>

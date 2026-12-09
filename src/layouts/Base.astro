@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
 import BandeauAvis from '../components/BandeauAvis.astro';
+import ValidationContact from '../components/ValidationContact.astro';
 import { AGENCE, INDEXATION } from '../data/agence';
 import { schemaAgence } from '../data/schema';
 import { PHOTOS, urlPhoto, type CleePhoto } from '../data/photos';
@@ -71,5 +72,6 @@ const donnees = [schemaAgence(site), ...jsonLd];
       <slot />
     </main>
     <Pied />
+    <ValidationContact />
   </body>
 </html>

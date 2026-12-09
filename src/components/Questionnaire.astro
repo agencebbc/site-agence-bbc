@@ -65,8 +65,8 @@ const id = q.nom;
       <legend>Comment vous recontacter ?</legend>
       <div class="qz__champs">
         <label class="qz__champ"><span>Nom et prénom</span><input name="nom" autocomplete="name" required /></label>
-        <label class="qz__champ"><span>Téléphone</span><input name="telephone" type="tel" autocomplete="tel" required /></label>
-        <label class="qz__champ"><span>E-mail <em>(facultatif)</em></span><input name="email" type="email" autocomplete="email" /></label>
+        <label class="qz__champ"><span>Téléphone</span><input name="telephone" type="tel" autocomplete="tel" required pattern="[0-9 +.()\-]{10,20}" title="Numéro de téléphone, par exemple 06 41 22 87 15" maxlength="20" /></label>
+        <label class="qz__champ"><span>E-mail <em>(facultatif)</em></span><input name="email" type="email" autocomplete="email" maxlength="120" /></label>
       </div>
       <p class="qz__sous-legende">Quand préférez-vous être rappelé ?</p>
       <div class="qz__options qz__options--ligne">
