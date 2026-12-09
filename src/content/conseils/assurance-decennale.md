@@ -1,5 +1,6 @@
 ---
 titre: "Assurance décennale : qui doit la souscrire, ce qu'elle couvre, vos obligations et son prix"
+titreSeo: "Assurance décennale : obligations, garanties et prix"
 description: "Artisans et entreprises du bâtiment à Narbonne : obligations, garanties, sanctions et prix de l'assurance décennale, et le contrat multirisque construction."
 categorie: professionnels
 auteur: cedric-couralet

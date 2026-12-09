@@ -1,0 +1,229 @@
+---
+// Page produit de l'univers Particuliers : une page par contrat, avec garanties, explications et FAQ.
+// Contenu : src/content/produits/particuliers/<adresse>.md
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Bandeau from '../../components/Bandeau.astro';
+import Rdv from '../../components/Rdv.astro';
+import Questionnaire from '../../components/Questionnaire.astro';
+import CarteArticle from '../../components/CarteArticle.astro';
+import Experience from '../../components/Experience.astro';
+import { QUESTIONNAIRES } from '../../data/questionnaires';
+import { PHOTOS, urlPhoto, type CleePhoto } from '../../data/photos';
+import { idAgence, schemaFilAriane } from '../../data/schema';
+import { AGENCE } from '../../data/agence';
+import { typo } from '../../data/typo';
+
+export async function getStaticPaths() {
+  const produits = (await getCollection('produits', ({ data }) => !data.brouillon && data.univers === 'particuliers'))
+    .sort((a, b) => a.data.ordre - b.data.ordre);
+  return produits.map((p) => ({ params: { produit: p.id.replace(/^particuliers\//, '') }, props: { produit: p, produits } }));
+}
+
+const { produit, produits } = Astro.props;
+const { data } = produit;
+const { Content } = await render(produit);
+const site = Astro.site!;
+const url = new URL(Astro.url.pathname, site).href;
+const photo = (data.photo in PHOTOS ? data.photo : 'cles') as CleePhoto;
+const fmt = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' });
+const slug = (p: { id: string }) => p.id.replace(/^particuliers\//, '');
+// « l'assurance auto » → « assurance auto » ; « la prévoyance » → « prévoyance »
+const sujet = data.sujet;
+const motCle = sujet.replace(/^(l['’]|la |le )/i, '');
+const autres = produits.filter((p) => p.id !== produit.id);
+const conseils = (await Promise.all(data.conseils.map((id) => getEntry('conseils', id)))).filter(
+  (c): c is NonNullable<typeof c> => !!c && !c.data.brouillon,
+);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: data.nom,
+    serviceType: data.nom,
+    description: data.description,
+    url,
+    provider: { '@id': idAgence(site) },
+    areaServed: AGENCE.zone.map((nom) => ({ '@type': 'AdministrativeArea', name: nom })),
+    audience: { '@type': 'Audience', audienceType: 'Particuliers' },
+    image: urlPhoto(PHOTOS[photo].id, 1200, 630),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url,
+    name: data.titre,
+    description: data.description,
+    inLanguage: 'fr-FR',
+    dateModified: data.misAJour.toISOString(),
+    about: { '@type': 'Thing', name: motCle },
+    publisher: { '@id': idAgence(site) },
+    primaryImageOfPage: urlPhoto(PHOTOS[photo].id, 1200, 630),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: data.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+  },
+  schemaFilAriane(site, [
+    { nom: 'Accueil', chemin: '/' },
+    { nom: 'Particuliers', chemin: '/particuliers/' },
+    { nom: data.nom, chemin: Astro.url.pathname },
+  ]),
+];
+---
+<Base titre={data.titre} description={data.description} jsonLd={jsonLd} image={photo}>
+  <Bandeau
+    photo={photo}
+    titre={typo(data.titre)}
+    chapo={typo(data.chapo)}
+    ariane={[{ nom: 'Accueil', href: '/' }, { nom: 'Particuliers', href: '/particuliers/' }, { nom: data.nom }]}
+  >
+    <div class="actions">
+      <a class="bouton bouton--blanc" href="#devis">Mon devis en 1 minute</a>
+      <a class="bouton bouton--contour-blanc" href={`tel:${AGENCE.telephoneIntl}`}>{AGENCE.telephone}</a>
+    </div>
+  </Bandeau>
+
+  <div class="conteneur produit">
+    <section class="essentiel" aria-labelledby="essentiel-titre">
+      <h2 id="essentiel-titre">{typo(`L'essentiel sur ${sujet}`)}</h2>
+      <ul>{data.essentiel.map((e) => <li>{typo(e)}</li>)}</ul>
+      <p class="essentiel__date">
+        Mis à jour le <time datetime={data.misAJour.toISOString()}>{fmt.format(data.misAJour)}</time> par les agents généraux de l'agence BBC à Narbonne.
+      </p>
+    </section>
+  </div>
+
+  <section class="section garanties-section">
+    <div class="conteneur">
+      <hr class="filet" />
+      <h2>{typo(`Les garanties de votre ${motCle}`)}</h2>
+      <ul class="garanties">
+        {data.garanties.map((g) => <li><h3>{typo(g.titre)}</h3><p>{typo(g.texte)}</p></li>)}
+      </ul>
+      <p class="garanties__note">Garanties, plafonds et franchises varient selon la formule choisie : nous les détaillons avec vous avant toute souscription.</p>
+    </div>
+  </section>
+
+  <section class="section section--blanc">
+    <div class="conteneur">
+      <div class="prose"><Content /></div>
+    </div>
+  </section>
+
+  <section class="section section--encre conseils-pro" aria-labelledby="conseils-pro-titre">
+    <div class="conteneur">
+      <hr class="filet" />
+      <h2 id="conseils-pro-titre">{typo(`Nos conseils de pro pour votre ${motCle}`)}</h2>
+      <p class="chapo">Ce que nous recommandons, après des milliers de contrats étudiés et de sinistres suivis à l'agence.</p>
+      <ol class="conseils-pro__liste">
+        {data.conseilsPro.map((c) => <li><h3>{typo(c.titre)}</h3><p>{typo(c.texte)}</p></li>)}
+      </ol>
+      {conseils.length > 0 && (
+        <a class="lien-fleche" href={`/conseils/${conseils[0].id}/`}>Lire nos conseils détaillés →</a>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur"><Experience /></div>
+  </section>
+
+  <section class="section section--bleu">
+    <div class="conteneur"><Questionnaire q={QUESTIONNAIRES.particuliers} /></div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur lisible-large">
+      <h2 id="faq">{typo(`Questions fréquentes sur ${sujet}`)}</h2>
+      {data.faq.map((f) => (
+        <details class="faq">
+          <summary>{typo(f.q)}</summary>
+          <p>{typo(f.r)}</p>
+        </details>
+      ))}
+
+      <Rdv sujet="particuliers" titre={`Parler de votre ${data.nom.toLowerCase()} avec un conseiller`} />
+
+      {data.sources.length > 0 && (
+        <div class="sources">
+          <h2>Sources</h2>
+          <ul>{data.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{s.titre}</a> : s.titre}</li>)}</ul>
+        </div>
+      )}
+      <p class="avertissement">
+        Page d'information générale, à jour de la réglementation en vigueur le {fmt.format(data.misAJour)}.
+        Les garanties dépendent du contrat souscrit et de ses conditions générales et particulières.
+        Elle ne remplace pas un conseil adapté à votre situation, que nous vous apportons en rendez-vous.
+      </p>
+    </div>
+  </section>
+
+  {conseils.length > 0 && (
+    <section class="section section--sable">
+      <div class="conteneur">
+        <h2>Pour aller plus loin</h2>
+        <ul class="cartes">{conseils.map((c) => <CarteArticle article={c} />)}</ul>
+      </div>
+    </section>
+  )}
+
+  <nav class="section autres" aria-labelledby="autres-titre">
+    <div class="conteneur">
+      <h2 id="autres-titre">Nos autres assurances pour les particuliers à Narbonne</h2>
+      <ul class="autres__liste">
+        {autres.map((p) => (
+          <li><a href={`/particuliers/${slug(p)}/`}><span>{p.data.nom}</span><small>{p.data.accroche}</small></a></li>
+        ))}
+      </ul>
+      <a class="lien-fleche" href="/particuliers/">Toutes nos assurances particuliers</a>
+    </div>
+  </nav>
+</Base>
+
+<style>
+  .produit > .essentiel {
+    position: relative; z-index: 2; margin: -2.2rem 0 0; max-width: var(--mesure);
+    background: var(--salin); border-radius: var(--rayon); box-shadow: var(--ombre);
+    padding: 1.3rem 1.4rem 0.6rem;
+  }
+  .essentiel h2 { font-size: 1.1rem; margin: 0 0 0.7rem; }
+  .essentiel ul { padding-left: 1.2em; margin: 0 0 0.8rem; }
+  .essentiel li { margin-bottom: 0.55em; }
+  .essentiel__date { font-size: 0.85rem; color: var(--gris); margin: 0 0 0.8rem; }
+  .garanties-section { padding-top: clamp(2.5rem, 6vw, 4rem); }
+  .garanties { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 1.1rem; }
+  @media (min-width: 44rem) { .garanties { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 66rem) { .garanties { grid-template-columns: repeat(3, 1fr); } }
+  .garanties li { background: var(--blanc); border-radius: var(--rayon-photo); padding: 1.4rem; border-top: 4px solid var(--rouge); box-shadow: 0 1px 0 var(--pierre); }
+  .garanties h3 { font-size: 1.15rem; margin-top: 0; }
+  .garanties p { margin: 0; color: var(--gris); }
+  .garanties__note { font-size: 0.92rem; color: var(--gris); margin: 1.2rem 0 0; }
+  .lisible-large { max-width: 56rem; }
+  .conseils-pro__liste { list-style: none; counter-reset: cp; padding: 0; margin: 2rem 0; display: grid; gap: 1.2rem; }
+  @media (min-width: 50rem) { .conseils-pro__liste { grid-template-columns: repeat(2, 1fr); } }
+  .conseils-pro__liste li { counter-increment: cp; position: relative; padding: 1.3rem 1.3rem 1.3rem 4rem; background: rgba(255,255,255,0.06); border-radius: var(--rayon); border: 1px solid rgba(255,255,255,0.12); }
+  .conseils-pro__liste li::before { content: counter(cp); position: absolute; left: 1.2rem; top: 1.15rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--rouge); color: var(--blanc); font-weight: 750; display: grid; place-items: center; }
+  .conseils-pro__liste h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+  .conseils-pro__liste p { margin: 0; color: #c9d1e6; }
+  .conseils-pro .lien-fleche { color: var(--blanc); }
+  .faq { border-bottom: 1px solid var(--pierre); padding: 1rem 0; }
+  .faq summary { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; cursor: pointer; line-height: 1.4; }
+  .faq p { margin: 0.7rem 0 0; color: var(--gris); }
+  .sources h2 { font-size: 1rem; margin-top: 2.5rem; }
+  .sources ul { padding-left: 1.2em; font-size: 0.92rem; line-height: 1.55; }
+  .avertissement { font-size: 0.88rem; color: var(--gris); margin-top: 1.5rem; line-height: 1.55; }
+  .autres__liste { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 0.8rem; }
+  @media (min-width: 44rem) { .autres__liste { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 66rem) { .autres__liste { grid-template-columns: repeat(4, 1fr); } }
+  .autres__liste a {
+    display: flex; flex-direction: column; gap: 0.3rem; height: 100%; text-decoration: none;
+    background: var(--blanc); border: 1px solid var(--pierre); border-radius: var(--rayon); padding: 1rem 1.1rem;
+    transition: border-color 150ms, transform 150ms;
+  }
+  .autres__liste a:hover { border-color: var(--rouge); transform: translateY(-2px); }
+  .autres__liste span { font-weight: 700; color: var(--encre); }
+  .autres__liste small { color: var(--gris); font-size: 0.88rem; line-height: 1.45; }
+</style>

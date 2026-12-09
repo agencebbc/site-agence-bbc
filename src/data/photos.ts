@@ -156,6 +156,24 @@ export const PHOTOS = {
     auteur: 'Mike Swigunski',
     page: 'https://unsplash.com/photos/XClsGH4JuhA',
   },
+  voiture: {
+    id: 'photo-1572401611152-cf63d874b019',
+    alt: 'Petite citadine rouge sur une route goudronnée',
+    auteur: 'Maksim Tarasov',
+    page: 'https://unsplash.com/photos/bFTVxTo266E',
+  },
+  medecin: {
+    id: 'photo-1758691463331-2ac00e6f676f',
+    alt: 'Un médecin examine un jeune garçon en présence de sa mère',
+    auteur: 'Vitaly Gariev',
+    page: 'https://unsplash.com/photos/EiL21cqvo58',
+  },
+  famille: {
+    id: 'photo-1542037104857-ffbb0b9155fb',
+    alt: 'Des parents tiennent la main de leur jeune enfant pendant une promenade',
+    auteur: 'Jessica Rockowitz',
+    page: 'https://unsplash.com/photos/5NLCaz2wJXE',
+  },
   trottinette: {
     id: 'photo-1778182295955-9fbc87a7053a',
     alt: 'Deux personnes en trottinette électrique par une journée ensoleillée',

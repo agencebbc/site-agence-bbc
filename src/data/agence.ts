@@ -44,6 +44,17 @@ export const AGENCE = {
       'https://www.google.com/maps/dir/?api=1&destination=7+boulevard+Marcel+Sembat+11100+Narbonne&destination_place_id=ChIJ4a8IjW6ssRIRId41ycwSTo8',
   },
   effectif: 9,
+  // Expérience de l'agence (validée par Cédric le 08/12/2026) : reprise par l'encart « Notre expérience ».
+  experience: {
+    clients: '4\u00a0000',
+    entreprises: '300',
+    points: [
+      { chiffre: '+ de 4\u00a0000', texte: 'particuliers accompagnés' },
+      { chiffre: '300', texte: 'entreprises accompagnées partout en France' },
+      { chiffre: 'En agence', texte: 'vos sinistres gérés par l’équipe qui vous connaît' },
+      { chiffre: 'Global', texte: 'assurances, prévoyance et épargne étudiées ensemble' },
+    ],
+  },
   zone: ['Narbonne', 'Grand Narbonne', 'Aude', 'Occitanie'],
   reglementaire: {
     statut: "Agents généraux d'assurance et intermédiaires en assurance exerçant une activité de courtage",
@@ -108,21 +119,25 @@ export const liste = (l: string[], sep = ' et ') => (l.length < 2 ? l.join('') :
 export const CATEGORIES = {
   particuliers: {
     titre: 'Particuliers',
+    page: '/particuliers/',
     accroche: 'Auto, habitation, santé, assurance emprunteur',
     photo: 'cles',
   },
   professionnels: {
     titre: 'Professionnels et indépendants',
+    page: '/entreprises/',
     accroche: 'Artisans, commerçants, professions libérales : protection, prévoyance, retraite',
     photo: 'atelier',
   },
   'epargne-retraite': {
     titre: 'Patrimoine, épargne et retraite',
+    page: '/patrimoine/',
     accroche: 'Assurance vie, PER, transmission',
     photo: 'couple',
   },
   entreprises: {
     titre: 'Entreprises',
+    page: '/entreprises/',
     accroche: 'Flotte, dommages, responsabilité civile, santé et prévoyance collectives',
     photo: 'chantier',
   },

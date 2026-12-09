@@ -6,6 +6,7 @@ import { AGENCE, CATEGORIES, NOMS_AGENTS } from '../data/agence';
 export const GET: APIRoute = async ({ site }) => {
   const a = AGENCE;
   const articles = await getCollection('conseils', ({ data }) => !data.brouillon);
+  const produits = (await getCollection('produits', ({ data }) => !data.brouillon)).sort((a, b) => a.data.ordre - b.data.ordre);
   const lignes = [
     `# ${a.nom}`,
     '',
@@ -18,6 +19,11 @@ export const GET: APIRoute = async ({ site }) => {
     `- [L'agence et l'équipe](${new URL('/agence/', site)}) : présentation, statut, coordonnées`,
     `- [Contact et rendez-vous](${new URL('/contact/', site)})`,
     `- [Tous les conseils](${new URL('/conseils/', site)})`,
+    '',
+    '## Assurances des particuliers',
+    ...produits
+      .filter((p) => p.data.univers === 'particuliers')
+      .map((p) => `- [${p.data.nom}](${new URL(`/${p.id}/`, site)}) : ${p.data.description}`),
     '',
     '## Conseils',
     ...articles.map(

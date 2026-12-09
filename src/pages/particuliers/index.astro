@@ -1,23 +1,22 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import Bandeau from '../components/Bandeau.astro';
-import Image from '../components/Image.astro';
-import Rdv from '../components/Rdv.astro';
-import Questionnaire from '../components/Questionnaire.astro';
-import { QUESTIONNAIRES } from '../data/questionnaires';
-import CarteArticle from '../components/CarteArticle.astro';
-import { schemaFilAriane } from '../data/schema';
+import Base from '../../layouts/Base.astro';
+import Bandeau from '../../components/Bandeau.astro';
+import Image from '../../components/Image.astro';
+import Rdv from '../../components/Rdv.astro';
+import Questionnaire from '../../components/Questionnaire.astro';
+import { QUESTIONNAIRES } from '../../data/questionnaires';
+import CarteArticle from '../../components/CarteArticle.astro';
+import { schemaFilAriane } from '../../data/schema';
 
 const articles = (await getCollection('conseils', ({ data }) => !data.brouillon && data.categorie === 'particuliers')).slice(0, 3);
 
+const produits = (await getCollection('produits', ({ data }) => !data.brouillon && data.univers === 'particuliers'))
+  .sort((a, b) => a.data.ordre - b.data.ordre)
+  .map((p) => ({ titre: p.data.nom, texte: p.data.accroche, href: `/particuliers/${p.id.replace(/^particuliers\//, '')}/` }));
 const garanties = [
-  { titre: 'Auto et deux-roues', texte: 'Du tiers à la formule tous risques, avec assistance et véhicule de remplacement selon vos besoins.' },
-  { titre: 'Habitation', texte: 'Propriétaire, locataire, résidence secondaire ou logement mis en location : votre logement et vos biens.' },
-  { titre: 'Santé', texte: 'Une complémentaire adaptée à votre famille, à vos besoins d’optique, de dentaire ou d’hospitalisation.' },
-  { titre: 'Prévoyance et accidents de la vie', texte: 'Protéger vos revenus et vos proches en cas d’accident, d’arrêt de travail ou de décès.' },
-  { titre: 'Assurance de prêt', texte: 'L’assurance de votre crédit immobilier, à la souscription ou en changement en cours de prêt.' },
-  { titre: 'Banque et épargne', texte: 'Compte, épargne et financement de vos projets, suivis par la même équipe que vos assurances.' },
+  ...produits,
+  { titre: 'Banque et épargne', texte: 'Compte, épargne et financement de vos projets, suivis par la même équipe que vos assurances.', href: '/patrimoine/' },
 ];
 
 const faq = [
@@ -51,7 +50,13 @@ const jsonLd = [
       <hr class="filet" />
       <h2>Ce que nous assurons</h2>
       <ul class="garanties">
-        {garanties.map((g) => <li><h3>{g.titre}</h3><p>{g.texte}</p></li>)}
+        {garanties.map((g) => (
+          <li>
+            <h3><a href={g.href}>{g.titre}</a></h3>
+            <p>{g.texte}</p>
+            <span class="garanties__plus" aria-hidden="true">En savoir plus →</span>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -98,9 +103,13 @@ const jsonLd = [
   .garanties { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.1rem; }
   @media (min-width: 44rem) { .garanties { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 66rem) { .garanties { grid-template-columns: repeat(3, 1fr); } }
-  .garanties li { background: var(--blanc); border-radius: var(--rayon-photo); padding: 1.5rem; border-top: 4px solid var(--rouge); box-shadow: 0 1px 0 var(--pierre); }
+  .garanties li { position: relative; display: flex; flex-direction: column; background: var(--blanc); border-radius: var(--rayon-photo); padding: 1.5rem; border-top: 4px solid var(--rouge); box-shadow: 0 1px 0 var(--pierre); transition: transform 150ms, box-shadow 150ms; }
+  .garanties li:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
   .garanties h3 { font-size: 1.22rem; }
-  .garanties p { margin: 0; color: var(--gris); }
+  .garanties h3 a { color: var(--encre); text-decoration: none; }
+  .garanties h3 a::after { content: ''; position: absolute; inset: 0; }
+  .garanties p { margin: 0 0 1rem; color: var(--gris); flex: 1; }
+  .garanties__plus { font-weight: 650; font-size: 0.92rem; color: var(--rouge); }
   .faq { border-bottom: 1px solid var(--pierre); padding: 1rem 0; }
   .faq summary { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; cursor: pointer; }
   .faq p { margin: 0.7rem 0 0; color: var(--gris); }

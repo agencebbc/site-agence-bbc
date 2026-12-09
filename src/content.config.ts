@@ -8,6 +8,8 @@ const conseils = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/conseils' }),
   schema: z.object({
     titre: z.string().max(110),
+    // Titre court pour Google (balise title), le titre long reste le H1
+    titreSeo: z.string().max(65).optional(),
     description: z.string().min(80).max(165),
     categorie: z.enum(['particuliers', 'professionnels', 'epargne-retraite', 'entreprises']),
     auteur: z.enum(['cedric-couralet', 'sebastien-baurain', 'chloe-bouyssou']),
@@ -23,4 +25,34 @@ const conseils = defineCollection({
   }),
 });
 
-export const collections = { conseils };
+// Une page produit = un fichier Markdown dans src/content/produits/<univers>/.
+// particuliers/assurance-auto.md → /particuliers/assurance-auto/
+const produits = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/produits' }),
+  schema: z.object({
+    univers: z.enum(['particuliers', 'patrimoine', 'entreprises', 'passion']),
+    ordre: z.number(),
+    // Carte de la page univers
+    nom: z.string().max(40),
+    // Expression recherchée avec son article : « l'assurance auto », « la prévoyance »
+    sujet: z.string(),
+    accroche: z.string().max(140),
+    // Page produit
+    titre: z.string().max(70),
+    description: z.string().min(80).max(165),
+    chapo: z.string(),
+    photo: z.string(),
+    misAJour: z.coerce.date(),
+    essentiel: z.array(z.string()).min(3).max(6),
+    garanties: z.array(z.object({ titre: z.string(), texte: z.string() })).min(3).max(9),
+    faq: z.array(z.object({ q: z.string(), r: z.string() })).min(4),
+    // « Le conseil de l'agence » : réflexes de professionnels, tirés de notre pratique
+    conseilsPro: z.array(z.object({ titre: z.string(), texte: z.string() })).min(3).max(7),
+    sources: z.array(z.object({ titre: z.string(), url: z.string().url().optional() })).default([]),
+    // Adresses (sans /) des conseils à mettre en avant sur la page
+    conseils: z.array(z.string()).default([]),
+    brouillon: z.boolean().default(false),
+  }),
+});
+
+export const collections = { conseils, produits };
