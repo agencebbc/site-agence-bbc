@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import A from '../components/A.astro';
-import { AGENCE, A_COMPLETER, NOMS_AGENTS } from '../data/agence';
+import { AGENCE, NOMS_AGENTS } from '../data/agence';
 const a = AGENCE;
 const r = a.reglementaire;
 ---
@@ -15,7 +15,7 @@ const r = a.reglementaire;
       Agents généraux : {NOMS_AGENTS}.<br />
       {a.adresse.rue}, {a.adresse.codePostal} {a.adresse.ville}.<br />
       Téléphone : {a.telephone}. E-mail : <A v={a.email} />.<br />
-      SIREN : <A v={r.siren} />.
+      SIREN : {r.siren} (SIRET : {r.siret}).
     </p>
     <p>Directeur de la publication : {a.directeurPublication}.</p>
 
@@ -27,7 +27,7 @@ const r = a.reglementaire;
       {r.statut}. Immatriculations au registre unique des intermédiaires en assurance, banque et finance (ORIAS)
       sous les numéros {r.orias.join(', ').replace(/, ([^,]*)$/, ' et $1')}, consultables sur <a href="https://www.orias.fr" rel="noopener">orias.fr</a>.
     </p>
-    <p>Intermédiaire en opérations de banque et en services de paiement : <A v={r.iobsp} />.</p>
+    <p>Intermédiaire en opérations de banque et en services de paiement (IOBSP) : {r.iobsp}.</p>
     <p>Autorité de contrôle : {r.acpr.nom}, {r.acpr.adresse}.</p>
 
     <h2>Réclamations et médiation</h2>
@@ -36,7 +36,7 @@ const r = a.reglementaire;
       ou par téléphone au {a.telephone}. Nous accusons réception de votre réclamation sous dix jours ouvrables et y répondons
       dans un délai de deux mois au plus.
     </p>
-    <p>Si la réponse ne vous satisfait pas, vous pouvez saisir le service réclamations de la compagnie concernée : <A v={A_COMPLETER} />.</p>
+    <p>Si la réponse ne vous satisfait pas, vous pouvez vous adresser au service réclamations de la compagnie qui assure votre contrat : ses coordonnées figurent dans vos conditions générales.</p>
     <p>
       En dernier recours, vous pouvez saisir gratuitement {r.mediateur.nom}, {r.mediateur.adresse},
       <a href={r.mediateur.site} rel="noopener">mediation-assurance.org</a>.
