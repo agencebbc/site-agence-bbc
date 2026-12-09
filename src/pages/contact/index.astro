@@ -22,6 +22,8 @@ const a = AGENCE;
 
     <form class="formulaire" name="contact" method="POST" action="/contact/merci/" data-netlify="true" netlify-honeypot="site-web">
       <input type="hidden" name="form-name" value="contact" />
+      <input type="hidden" name="subject" data-remove-prefix value="[CONTACT] Nouveau message" />
+      <input type="hidden" name="a-rappeler" value="" />
       <p class="piege"><label>Ne pas remplir : <input name="site-web" tabindex="-1" autocomplete="off" /></label></p>
 
       <label for="nom">Nom et prénom</label>
@@ -55,6 +57,20 @@ const a = AGENCE;
         <a href="/confidentialite/">politique de confidentialité</a>.
       </p>
     </form>
+    <script is:inline>
+      // Objet et résumé de l'e-mail reçu à l'agence : « [CONTACT – SANTÉ] Jean DUPONT »
+      (function () {
+        var f = document.querySelector('form[name="contact"]');
+        if (!f) return;
+        f.addEventListener('submit', function () {
+          var v = function (n) { var c = f.querySelector('[name="' + n + '"]'); return c ? String(c.value || '').trim() : ''; };
+          var s = f.querySelector('[name="sujet"]');
+          var sujet = s && s.selectedIndex >= 0 ? s.options[s.selectedIndex].text : '';
+          f.querySelector('[name=subject]').value = '[CONTACT' + (sujet ? ' – ' + sujet.toUpperCase() : '') + '] ' + (v('nom') || 'Nouveau message');
+          f.querySelector('[name="a-rappeler"]').value = [v('nom'), 'Tél. ' + v('telephone'), v('email'), sujet].filter(Boolean).join(' · ');
+        });
+      })();
+    </script>
 
     <aside class="agence">
       <Image photo="fontfroide" ratio={4 / 3} sizes="(min-width: 60rem) 24rem, 100vw" />

@@ -7,6 +7,14 @@ import type { Questionnaire } from '../data/questionnaires';
 interface Props { q: Questionnaire }
 const { q } = Astro.props;
 const id = q.nom;
+// Étiquette de l'objet de l'e-mail reçu à l'agence : « [DEVIS AUTO] Jean DUPONT – Narbonne – rappel le matin »
+const ETIQUETTES: Record<string, string> = {
+  'devis-auto': 'DEVIS AUTO', 'devis-moto': 'DEVIS MOTO', 'devis-habitation': 'DEVIS HABITATION', 'devis-pno': 'DEVIS PNO',
+  'devis-sante': 'DEVIS SANTÉ', 'devis-prevoyance': 'ÉTUDE PRÉVOYANCE', 'devis-gav': 'DEVIS GAV', 'devis-emprunteur': 'ÉTUDE EMPRUNTEUR',
+  'devis-protection-juridique': 'DEVIS PROTECTION JURIDIQUE', 'devis-particuliers': 'DEMANDE PARTICULIER',
+  'bilan-patrimoine': 'BILAN PATRIMONIAL', 'devis-entreprises': 'AUDIT ENTREPRISE', 'devis-passion': 'DEVIS PASSION',
+};
+const etiquette = ETIQUETTES[q.nom] ?? 'DEMANDE SITE';
 const SOURCES = ['Recherche Google', 'Recommandation d’un proche', 'Réseaux sociaux', 'Réseau professionnel (BNI, club…)', 'Je suis déjà client', 'Autre'];
 ---
 <section class="qz" id="devis" aria-labelledby={`${id}-titre`}>
@@ -19,6 +27,8 @@ const SOURCES = ['Recherche Google', 'Recommandation d’un proche', 'Réseaux s
 
   <form class="qz__form" name={q.nom} method="POST" action="/contact/merci/" data-netlify="true" netlify-honeypot="site-web" data-qz>
     <input type="hidden" name="form-name" value={q.nom} />
+    <input type="hidden" name="subject" data-remove-prefix value={`[${etiquette}] Nouvelle demande`} data-etiquette={etiquette} />
+    <input type="hidden" name="a-rappeler" value="" />
     <input type="hidden" name="page" value={Astro.url.pathname} />
     <input type="hidden" name="produit" value={q.produit ?? q.titre} />
     <p class="qz__piege"><label>Ne pas remplir : <input name="site-web" tabindex="-1" autocomplete="off" /></label></p>
@@ -196,7 +206,28 @@ const SOURCES = ['Recherche Google', 'Recommandation d’un proche', 'Réseaux s
         setTimeout(function () { montrer(suivante(courant, 1), true); }, 220);
       }
     });
-    form.addEventListener('submit', actualiser);
+    // Objet et résumé de l'e-mail reçu à l'agence, construits au moment de l'envoi.
+    function valeur(nom) {
+      var c = form.querySelector('[name="' + nom + '"]:checked') || form.querySelector('[name="' + nom + '"]:not([type=radio]):not([type=checkbox])');
+      return c && !c.disabled ? String(c.value || '').trim() : '';
+    }
+    function preparerEmail() {
+      var prenom = valeur('prenom'), nom = valeur('nom').toUpperCase();
+      var personne = (valeur('civilite') ? valeur('civilite') + ' ' : '') + [prenom, nom].filter(Boolean).join(' ');
+      var lieu = [valeur('code-postal'), valeur('commune')].filter(Boolean).join(' ');
+      var creneau = valeur('creneau'), echeance = valeur('echeance'), litige = valeur('litige');
+      var urgent = /moins d’un mois/.test(echeance) || /^Oui/.test(litige);
+      var client = valeur('source') === 'Je suis déjà client';
+      var sujet = form.querySelector('[name=subject]');
+      sujet.value = (urgent ? 'URGENT ' : '') + '[' + sujet.getAttribute('data-etiquette') + '] ' +
+        [[prenom, nom].filter(Boolean).join(' ') + (client ? ' (client)' : ''), valeur('commune'), creneau && creneau !== 'Peu importe' ? 'rappel ' + creneau.toLowerCase() : ''].filter(Boolean).join(' – ');
+      form.querySelector('[name="a-rappeler"]').value = [
+        personne, 'Tél. ' + valeur('telephone'), valeur('email'), lieu,
+        creneau ? 'Rappel : ' + creneau : '', echeance ? 'Échéance : ' + echeance : '',
+        litige ? 'Litige : ' + litige : '', client ? 'DÉJÀ CLIENT' : '', urgent ? 'À TRAITER EN PRIORITÉ' : ''
+      ].filter(Boolean).join(' · ');
+    }
+    form.addEventListener('submit', function () { actualiser(); preparerEmail(); });
     // Pré-sélection depuis l'adresse (?choix=Moto ou scooter)
     var pre = new URLSearchParams(location.search).get('choix');
     if (pre) {
