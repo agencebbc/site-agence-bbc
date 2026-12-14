@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/postbuild.mjs",
     "preview": "astro preview",
-    "check:lancement": "node scripts/check-lancement.mjs"
+    "check:lancement": "node scripts/check-lancement.mjs",
+    "releve": "node scripts/releve-mots-cles.mjs",
+    "import:gsc": "node scripts/import-search-console.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.6",

@@ -9,10 +9,11 @@ export const GET: APIRoute = ({ site }) => {
     ? [
         'User-agent: *',
         'Allow: /',
+        'Disallow: /suivi/',
         '',
         '# Moteurs de réponse IA autorisés : nous voulons être cités.',
         ...['Googlebot', 'Google-Extended', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Applebot-Extended']
-          .flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', '']),
+          .flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /suivi/', '']),
         `Sitemap: ${plan}`,
       ].join('\n')
     : ['User-agent: *', 'Disallow: /'].join('\n');

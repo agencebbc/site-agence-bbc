@@ -1,0 +1,218 @@
+{
+ "_lisezmoi": "Relevés hebdomadaires des suggestions Google (France), écrits par scripts/releve-mots-cles.mjs. Le plus récent en dernier ; 26 semaines conservées. Ne pas modifier à la main.",
+ "releves": [
+  {
+   "date": "2026-12-08",
+   "semaine": "2026-S50",
+   "source": "Suggestions Google, fr-FR",
+   "note": "Relevé initial manuel, 18 expressions sur 30 ; certaines réponses proviennent d'une copie en cache de quelques semaines.",
+   "resultats": {
+    "assurance auto": [
+     "assurance auto",
+     "assurance auto pas cher",
+     "assurance auto en ligne",
+     "assurance auto comparateur",
+     "assurance auto pas cher en ligne",
+     "assurance auto la moins chere",
+     "assurance auto credit agricole",
+     "assurance auto jeune conducteur",
+     "assurance automobile",
+     "assurance auto credit mutuel"
+    ],
+    "assurance habitation": [
+     "assurance habitation",
+     "assurance habitation comparateur",
+     "assurance habitation credit agricole",
+     "assurance habitation etudiant",
+     "assurance habitation en ligne",
+     "assurance habitation allianz",
+     "assurance habitation caisse epargne",
+     "assurance habitation la banque postale",
+     "assurance habitation credit mutuel",
+     "assurance habitation maif"
+    ],
+    "assurance emprunteur": [
+     "assurance emprunteur",
+     "assurance emprunteur credit agricole",
+     "assurance emprunteur immobilier",
+     "assurance emprunteur comparatif",
+     "assurance emprunteur allianz",
+     "assurance emprunteur credit mutuel",
+     "assurance emprunteur maif",
+     "assurance emprunteur macif",
+     "assurance emprunteur caisse epargne",
+     "assurance emprunteur définition"
+    ],
+    "garantie accidents de la vie": [
+     "garantie accidents de la vie",
+     "garantie accidents de la vie groupama",
+     "garantie accidents de la vie credit agricole",
+     "garantie accidents de la vie mma",
+     "garantie accidents de la vie gmf"
+    ],
+    "mutuelle santé": [
+     "mutuelle santé",
+     "mutuelle santé pas cher",
+     "mutuelle santé senior",
+     "mutuelle santé allianz",
+     "mutuelle santé pas cher et bien rembourse",
+     "mutuelle santé solidaire",
+     "mutuelle santé agirc arrco",
+     "mutuelle santé crédit agricole",
+     "mutuelle santé comparatif",
+     "mutuelle santé leclerc"
+    ],
+    "assurance camping-car": [
+     "assurance camping-car",
+     "assurance camping-car la moins chère",
+     "assurance camping-car macif avis",
+     "assurance camping-car poids lourds",
+     "assurance camping-car en ligne",
+     "assurance camping-car pas cher",
+     "assurance camping-car poids lourd forum",
+     "assurance camping-car habitation principale",
+     "assurance camping-car au kilomètre"
+    ],
+    "assurance moto": [
+     "assurance moto",
+     "assurance moto pas cher",
+     "assurance moto comparateur",
+     "assurance moto verte",
+     "assurance moto 125",
+     "assurance moto 50cc",
+     "assurance moto amv",
+     "assurance moto en ligne",
+     "assurance moto collection",
+     "assurance moto pas cher en ligne"
+    ],
+    "assurance voiture de collection": [
+     "assurance voiture de collection",
+     "assurance voiture de collection prix",
+     "assurance voiture de collection moins cher",
+     "assurance voiture de collection conditions",
+     "assurance voiture de collection maif",
+     "assurance voiture de collection maaf",
+     "assurance voiture de collection a partir de quel age"
+    ],
+    "assurance bateau": [
+     "assurance bateau",
+     "assurance bateau de plaisance",
+     "assurance bateau pas cher",
+     "assurance bateau obligatoire",
+     "assurance bateau en ligne",
+     "assurance bateau prix",
+     "assurance bateau credit agricole",
+     "assurance bateau obligatoire ou pas",
+     "assurance bateau maaf",
+     "assurance bateau generali"
+    ],
+    "assurance vie": [
+     "assurance vie",
+     "assurance vie succession",
+     "assurance vie credit agricole",
+     "assurance vie credit mutuel",
+     "assurance vie luxembourgeoise",
+     "assurance vie apres 70 ans",
+     "assurance vie caisse epargne",
+     "assurance vie taux",
+     "assurance vie la banque postale",
+     "assurance vie fonctionnement"
+    ],
+    "plan épargne retraite": [
+     "plan épargne retraite",
+     "plan épargne retraite comment ça marche",
+     "plan épargne retraite taux",
+     "plan épargne retraite crédit agricole",
+     "plan épargne retraite simulation",
+     "plan épargne retraite déductible des impôts",
+     "plan épargne retraite banque populaire",
+     "plan épargne retraite credit mutuel",
+     "plan épargne retraite caisse d'épargne",
+     "plan épargne retraite banque postale"
+    ],
+    "assurance décennale": [
+     "assurance décennale",
+     "assurance décennale auto entrepreneur",
+     "assurance décennale pas cher",
+     "assurance décennale définition",
+     "assurance décennale pro btp",
+     "assurance décennale en ligne",
+     "assurance décennale btp",
+     "assurance décennale axa",
+     "assurance décennale april",
+     "assurance décennale entreprise"
+    ],
+    "assurance dommage ouvrage": [
+     "assurance dommage ouvrage",
+     "assurance dommage ouvrage particulier",
+     "assurance dommage ouvrage obligatoire",
+     "assurance dommage ouvrage définition",
+     "assurance dommage ouvrage obligatoire pour quels travaux",
+     "assurance dommage ouvrage prix",
+     "assurance dommage ouvrage axa",
+     "assurance dommage ouvrage maif",
+     "assurance dommage ouvrage credit agricole",
+     "assurance dommage ouvrage macif"
+    ],
+    "prévoyance tns": [
+     "prévoyance tns",
+     "prévoyance tns comparatif",
+     "prévoyance tns c'est quoi",
+     "prévoyance tns tarif",
+     "prevoyance tns credit mutuel",
+     "prevoyance tns en ligne",
+     "prevoyance tns compte comptable",
+     "prevoyance tns swisslife",
+     "prevoyance tns cic",
+     "prévoyance tns loi madelin"
+    ],
+    "rc pro": [
+     "rc pro",
+     "rc pro assurance",
+     "rc pro auto entrepreneur",
+     "rc professionnelle",
+     "rc pro micro entreprise",
+     "rc pro vtc",
+     "rc pro en ligne",
+     "rc pro pas cher",
+     "rc pro credit agricole",
+     "rc pro axa"
+    ],
+    "mutuelle entreprise": [
+     "mutuelle entreprise",
+     "mutuelle entreprise obligatoire",
+     "mutuelle entreprise obligatoire ou pas",
+     "mutuelle entreprise et retraite",
+     "mutuelle entreprise cdd",
+     "mutuelle entreprise demission",
+     "mutuelle entreprise axa",
+     "mutuelle entreprise credit agricole",
+     "mutuelle entreprise depart retraite",
+     "mutuelle entreprise groupama"
+    ],
+    "prévoyance collective": [
+     "prévoyance collective",
+     "prévoyance collective obligatoire",
+     "prévoyance collective mgen 2026",
+     "prévoyance collective c'est quoi",
+     "prévoyance collective entreprise",
+     "prévoyance collective mutex",
+     "prévoyance collective fonction publique",
+     "prévoyance collective obligatoire fonction publique territoriale"
+    ],
+    "assurance narbonne": [
+     "assurance narbonne",
+     "assurance narbonne axa",
+     "assurance maladie narbonne",
+     "gan assurance narbonne",
+     "abeille assurance narbonne",
+     "assurance retraite narbonne",
+     "assurance allianz narbonne",
+     "assurance auto narbonne",
+     "direct assurance narbonne",
+     "maaf assurance narbonne"
+    ]
+   }
+  }
+ ]
+}

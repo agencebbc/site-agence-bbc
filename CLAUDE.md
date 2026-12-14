@@ -46,6 +46,29 @@ Procédure hebdomadaire :
 - Pas de chiffre sans source vérifiée le jour de la rédaction.
 - L'article informe ; il ne conseille pas une personne. Le conseil se fait en rendez-vous.
 
+## Suivi hebdomadaire des mots-clés
+
+Tableau de bord interne : `/suivi/mots-cles/` (noindex, hors plan du site, interdit dans robots.txt). Données dans `src/data/mots-cles/` :
+`cibles.json` (expressions suivies → page cible ; `null` = article à créer), `releves.json` (écrit par le relevé, ne pas modifier),
+`journal.json` (modifications faites), `search-console.json` (import CSV). Calculs : `src/data/mots-cles/analyse.ts`.
+
+- **Lundi 5 h** : la GitHub Action `releve-mots-cles.yml` relève les suggestions Google (France) et pousse `releves.json` sur `main`.
+- **Lundi matin, procédure de modification des textes** :
+  1. Partir de `main` à jour. Lire la section « À traiter cette semaine » : lancer `npm run build` puis ouvrir `dist/suivi/mots-cles/index.html`,
+     ou appeler `analyser()` / `aTraiter()` de `analyse.ts`. Si le relevé de la semaine manque, lancer `npm run releve`.
+  2. Retenir 3 à 5 recherches prioritaires (questions d'abord), sur 2 pages au plus. Ignorer les recherches « marque ».
+  3. Enrichir la page cible sans la réécrire : ajouter un intertitre `##` ou une question de `faq` formulés comme la recherche,
+     compléter `essentiel` ou la description si la recherche est majeure. Toute la charte éditoriale et les interdits s'appliquent :
+     chaque chiffre vérifié le jour même, aucun prix sans validation écrite de Cédric (une recherche « prix » se traite par
+     les facteurs qui font varier le prix), aucune marque. Mettre `misAJour` à la date du jour sur un article modifié.
+  4. Si une recherche importante n'a pas de page (`page: null`), ne pas créer l'article : le proposer dans la pull request.
+  5. Ajouter une entrée en tête de `journal.json` (semaine, date, page, modification, motsCles).
+  6. Branche `mots-cles/<AAAA-Sxx>`, `npm run build` doit passer, pull request « Mots-clés <AAAA-Sxx> : <pages> » qui liste les
+     recherches traitées et le texte ajouté. Ne jamais fusionner sans l'accord de Cédric.
+- Ajouter une expression à suivre : une ligne dans `cibles.json`. Elle sera relevée le lundi suivant.
+- Une fois le site indexé : importer chaque semaine l'export « Requêtes » de Search Console (`npm run import:gsc -- fichier.csv`).
+  Les requêtes en position 5 à 20 avec beaucoup d'impressions passent avant les suggestions.
+
 ## Mises à jour
 
 - Janvier : mettre à jour tous les articles qui citent le PASS ou une loi de finances (`misAJour`).
