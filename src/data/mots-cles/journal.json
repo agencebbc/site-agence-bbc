@@ -2,6 +2,29 @@
  "_lisezmoi": "Journal des modifications de textes faites à partir du suivi des mots-clés. Le plus récent en premier.",
  "entrees": [
   {
+   "semaine": "2026-S51",
+   "date": "2026-12-14",
+   "actions": [
+    {
+     "page": "/patrimoine/",
+     "modification": "Trois questions ajoutées à la FAQ (et au balisage FAQPage) : fiscalité de l'assurance vie au décès, fonctionnement du PER avec les règles 2026, définition du contrat de capitalisation.",
+     "motsCles": [
+      "assurance vie succession",
+      "plan épargne retraite comment ça marche",
+      "contrat de capitalisation c'est quoi"
+     ]
+    },
+    {
+     "page": "/entreprises/",
+     "modification": "Nouvelle section « Questions fréquentes » avec balisage FAQPage : mutuelle d'entreprise obligatoire, assurance homme clé.",
+     "motsCles": [
+      "mutuelle entreprise obligatoire",
+      "assurance homme clé c'est quoi"
+     ]
+    }
+   ]
+  },
+  {
    "semaine": "2026-S50",
    "date": "2026-12-08",
    "actions": [
