@@ -35,7 +35,15 @@ const etapes = [
   { titre: 'Suivi et sinistres', texte: 'Un interlocuteur dédié, un point annuel, et notre présence quand un sinistre survient.' },
 ];
 
-const jsonLd = [schemaFilAriane(Astro.site!, [{ nom: 'Accueil', chemin: '/' }, { nom: 'Assurance des entreprises', chemin: '/entreprises/' }])];
+const faq = [
+  { q: 'La mutuelle d’entreprise est-elle obligatoire ?', r: 'Oui. Tout employeur du secteur privé, entreprise ou association, doit proposer à ses salariés une complémentaire santé collective, sauf exceptions. Il finance au moins 50 % de la cotisation, et le contrat doit couvrir un panier de soins minimum : ticket modérateur (la part que l’Assurance maladie ne rembourse pas), forfait journalier hospitalier, une partie des frais dentaires et d’optique. Certains salariés peuvent demander à en être dispensés, par exemple en CDD ou en mission de moins de 3 mois, à temps partiel de 15 heures par semaine au plus, ou déjà couverts par un autre contrat collectif obligatoire, notamment celui de leur conjoint. Vérifiez aussi ce que prévoit votre convention collective (règles en vigueur en décembre 2026).' },
+  { q: 'L’assurance homme clé, c’est quoi ?', r: 'C’est un contrat souscrit et payé par l’entreprise sur la tête d’une personne dont elle dépend : dirigeant, associé, commercial ou technicien clé. Si cette personne décède ou se trouve en incapacité de travailler, l’entreprise reçoit une indemnité qui compense le préjudice subi : baisse du chiffre d’affaires, recrutement, réorganisation. Le traitement fiscal des cotisations et de l’indemnité dépend des conditions du contrat : nous l’examinons avec votre expert-comptable.' },
+];
+
+const jsonLd = [
+  schemaFilAriane(Astro.site!, [{ nom: 'Accueil', chemin: '/' }, { nom: 'Assurance des entreprises', chemin: '/entreprises/' }]),
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
+];
 ---
 <Base
   titre="Assurance des entreprises à Narbonne"
@@ -103,10 +111,21 @@ const jsonLd = [schemaFilAriane(Astro.site!, [{ nom: 'Accueil', chemin: '/' }, {
     </section>
   )}
 
+  <section class="section">
+    <div class="conteneur lisible-large">
+      <h2>Questions fréquentes</h2>
+      {faq.map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.r}</p></details>)}
+    </div>
+  </section>
+
   <div class="conteneur"><Rdv sujet="entreprises" titre="Faire auditer les contrats de votre entreprise" texte="Nous passons en revue vos garanties actuelles et vous disons, par écrit, ce qui manque et ce qui coûte trop cher." /></div>
 </Base>
 
 <style>
+  .lisible-large { max-width: 56rem; }
+  .faq { border-bottom: 1px solid var(--pierre); padding: 1rem 0; }
+  .faq summary { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; cursor: pointer; }
+  .faq p { margin: 0.7rem 0 0; color: var(--gris); }
   .garanties { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.1rem; }
   @media (min-width: 44rem) { .garanties { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 66rem) { .garanties { grid-template-columns: repeat(3, 1fr); } }
