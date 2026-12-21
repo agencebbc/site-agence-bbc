@@ -2,6 +2,30 @@
  "_lisezmoi": "Journal des modifications de textes faites à partir du suivi des mots-clés. Le plus récent en premier.",
  "entrees": [
   {
+   "semaine": "2026-S52",
+   "date": "2026-12-21",
+   "actions": [
+    {
+     "page": "/conseils/tns-per-prevoyance-madelin/",
+     "modification": "Intertitre « La prévoyance TNS, c'est quoi ? » (arrêt de travail, invalidité, décès) ; deux questions de FAQ : définition de la loi Madelin (loi du 11 février 1994, fin des contrats retraite Madelin au 1er octobre 2020, relais du PER), avantages et inconvénients. misAJour au 2026-12-21.",
+     "motsCles": [
+      "prévoyance tns c'est quoi",
+      "loi madelin c'est quoi",
+      "loi madelin avantages et inconvénients"
+     ]
+    },
+    {
+     "page": "/entreprises/",
+     "modification": "Deux questions de FAQ (et balisage FAQPage) : RC pro de l'auto-entrepreneur (obligation selon l'activité), définition de la multirisque professionnelle.",
+     "motsCles": [
+      "rc pro auto entrepreneur",
+      "rc pro micro entreprise",
+      "multirisque professionnelle définition"
+     ]
+    }
+   ]
+  },
+  {
    "semaine": "2026-S51",
    "date": "2026-12-14",
    "actions": [
