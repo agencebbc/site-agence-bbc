@@ -5,6 +5,7 @@ description: "Plafonds 2026 du PER et des contrats Madelin santé et prévoyance
 categorie: professionnels
 auteur: cedric-couralet
 publie: 2026-11-07
+misAJour: 2026-12-21
 photo: atelier
 essentiel:
   - "En 2026, un indépendant imposé au réel peut déduire de son bénéfice jusqu'à 88 911 € de versements sur un PER, avec un minimum garanti de 4 806 €."
@@ -13,6 +14,10 @@ essentiel:
   - "Depuis 2026, les versements sur un PER ne sont plus déductibles à partir de 70 ans, et le plafond « épargne retraite » de l'avis d'impôt se reporte sur cinq ans au lieu de trois, pour les plafonds nés à partir de 2026."
   - "Pour l'impôt 2026, les versements doivent être faits avant le 31 décembre 2026 (exercice clos au 31 décembre)."
 faq:
+  - q: "La loi Madelin, c'est quoi ?"
+    r: "C'est la loi n° 94-126 du 11 février 1994 relative à l'initiative et à l'entreprise individuelle. Elle permet aux travailleurs non salariés imposés au régime réel de déduire de leur bénéfice imposable leurs cotisations de mutuelle, de prévoyance et, à l'origine, de retraite. Depuis le 1er octobre 2020, on ne peut plus ouvrir de contrat retraite Madelin : le PER individuel, créé par la loi Pacte du 22 mai 2019, a pris le relais. Les contrats Madelin santé et prévoyance existent toujours."
+  - q: "Loi Madelin : quels avantages et quels inconvénients ?"
+    r: "L'avantage : vos cotisations de mutuelle et de prévoyance réduisent votre bénéfice imposable, dans une enveloppe propre qui s'ajoute à celle du PER. Les limites : le dispositif est réservé aux indépendants imposés au réel (ni les micro-entrepreneurs ni les présidents de SAS n'y ont accès), le plafond ne se reporte pas d'une année sur l'autre, et il faut être à jour de ses cotisations sociales obligatoires. Un ancien contrat retraite Madelin peut être conservé ou transféré sur un PER : la comparaison se fait contrat par contrat."
   - q: "Un président de SAS peut-il souscrire un contrat Madelin ?"
     r: "Non. Le président de SAS ou de SASU est assimilé salarié : il n'a pas accès au plafond des indépendants. Il peut ouvrir un PER individuel et déduire ses versements dans la limite du plafond « épargne retraite » qui figure sur son avis d'impôt. Le gérant majoritaire de SARL, lui, est bien TNS."
   - q: "Un micro-entrepreneur peut-il déduire ses versements sur un PER ?"
@@ -26,6 +31,9 @@ faq:
   - q: "Les viticulteurs et exploitants agricoles sont-ils concernés ?"
     r: "Oui, par un texte voisin (article 154 bis-0 A du Code général des impôts), dont les plafonds suivent la même logique. Les règles propres au régime agricole se vérifient exploitation par exploitation."
 sources:
+  - titre: "Loi n° 94-126 du 11 février 1994 relative à l'initiative et à l'entreprise individuelle (loi Madelin)"
+  - titre: "Ministère de l'Économie : le plan d'épargne retraite (PER), calendrier de la loi Pacte"
+    url: "https://www.economie.gouv.fr/PER-epargne-retraite"
   - titre: "Loi n° 2026-103 du 19 février 2026 de finances pour 2026 (articles 9 et 10)"
   - titre: "Arrêté du 22 décembre 2025 portant fixation du plafond de la sécurité sociale pour 2026"
   - titre: "Article 154 bis du Code général des impôts"
@@ -35,6 +43,16 @@ sources:
 ---
 
 Artisan, commerçant, profession libérale ou gérant majoritaire : votre protection sociale de base est plus mince que celle d'un salarié, et c'est à vous de la compléter. La loi vous y encourage avec deux enveloppes fiscales distinctes, l'une pour la retraite (le PER), l'autre pour la santé et la prévoyance (les contrats dits « Madelin »). Voici comment les calculer pour 2026, ce que la loi de finances a changé, et comment s'organiser avant la fin de l'année.
+
+## La prévoyance TNS, c'est quoi ?
+
+La prévoyance TNS est l'assurance qui protège un travailleur non salarié (TNS), et sa famille, quand il ne peut plus travailler. Elle couvre trois risques :
+
+- **l'arrêt de travail**, par des indemnités journalières versées pendant la maladie ou après un accident ;
+- **l'invalidité**, par une rente si vous ne pouvez plus exercer votre métier, en tout ou en partie ;
+- **le décès**, par un capital ou une rente versés à votre conjoint et à vos enfants.
+
+Elle complète le régime obligatoire des indépendants, moins protecteur que celui des salariés. Souscrite dans le cadre de la loi Madelin, ses cotisations se déduisent de votre bénéfice, dans l'enveloppe santé et prévoyance présentée plus bas.
 
 ## Qui est concerné par ces plafonds ?
 
