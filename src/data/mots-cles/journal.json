@@ -2,6 +2,29 @@
  "_lisezmoi": "Journal des modifications de textes faites à partir du suivi des mots-clés. Le plus récent en premier.",
  "entrees": [
   {
+   "semaine": "2026-S53",
+   "date": "2026-12-28",
+   "actions": [
+    {
+     "page": "/particuliers/",
+     "modification": "Trois questions ajoutées à la FAQ (et au balisage FAQPage), traitées par les facteurs qui font varier le prix, sans tarif : assurance auto (critères du véhicule et du conducteur, bonus-malus de 0,50 à 3,50, surprime jeune conducteur, résiliation à tout moment après un an), assurance habitation (critères de prix, obligation du locataire, résiliation à tout moment après un an), assurance de prêt immobilier (délégation et changement à tout moment, équivalence de garanties, 10 jours ouvrés, pas de questionnaire de santé jusqu’à 200 000 € par personne et fin du prêt avant 60 ans).",
+     "motsCles": [
+      "assurance auto pas cher",
+      "assurance habitation pas cher",
+      "assurance prêt immobilier tarif",
+      "assurance prêt immobilier comparatif"
+     ]
+    },
+    {
+     "page": "/patrimoine/",
+     "modification": "Une question ajoutée à la FAQ (et au balisage FAQPage) : le taux d’un PER (pas de taux unique, fonds en euros et unités de compte, gestion pilotée « équilibré horizon retraite » par défaut, exemple d’économie d’impôt à TMI 30 %, fiscalité de la sortie en capital avec PFU de 31,4 % sur les gains depuis le 1er janvier 2026).",
+     "motsCles": [
+      "plan épargne retraite taux"
+     ]
+    }
+   ]
+  },
+  {
    "semaine": "2026-S51",
    "date": "2026-12-14",
    "actions": [

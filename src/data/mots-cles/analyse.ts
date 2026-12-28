@@ -65,7 +65,7 @@ export function intention(suggestion: string): Intention {
 }
 
 // Texte des pages du site, lu à la construction : pages Astro (données et gabarit) et articles Markdown.
-const SOURCES_PAGES = import.meta.glob('/src/pages/*.astro', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const SOURCES_PAGES = import.meta.glob(['/src/pages/*.astro', '/src/pages/*/index.astro'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const SOURCES_ARTICLES = import.meta.glob('/src/content/conseils/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 export function fichierDePage(page: string): string | null {
@@ -73,7 +73,9 @@ export function fichierDePage(page: string): string | null {
   const article = page.match(/^\/conseils\/([^/]+)\/$/);
   if (article) return `/src/content/conseils/${article[1]}.md`;
   const simple = page.match(/^\/([^/]+)\/$/);
-  return simple ? `/src/pages/${simple[1]}.astro` : null;
+  if (!simple) return null;
+  const fichier = `/src/pages/${simple[1]}.astro`;
+  return fichier in SOURCES_PAGES ? fichier : `/src/pages/${simple[1]}/index.astro`;
 }
 
 const cacheTextes = new Map<string, Set<string>>();
