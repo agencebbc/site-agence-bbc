@@ -901,35 +901,35 @@
      "assurance auto en ligne",
      "assurance auto comparateur",
      "assurance auto allianz",
+     "assurance auto pas cher en ligne",
      "assurance auto la moins chere",
      "assurance auto credit agricole",
-     "assurance autour de moi",
-     "assurance auto pas cher en ligne",
-     "assurance auto jeune conducteur"
+     "assurance auto jeune conducteur",
+     "assurance autour de moi"
     ],
     "assurance habitation": [
      "assurance habitation",
      "assurance habitation pas cher",
      "assurance habitation allianz",
+     "assurance habitation comparateur",
      "assurance habitation credit agricole",
-     "assurance habitation etudiant",
      "assurance habitation en ligne",
+     "assurance habitation etudiant",
      "assurance habitation la banque postale",
-     "assurance habitation caisse epargne",
-     "assurance habitation credit mutuel",
-     "assurance habitation maif"
+     "assurance habitation maif",
+     "assurance habitation la moins chère"
     ],
     "assurance emprunteur": [
      "assurance emprunteur",
      "assurance emprunteur credit agricole",
      "assurance emprunteur immobilier",
      "assurance emprunteur comparatif",
-     "assurance emprunteur credit mutuel",
      "assurance emprunteur macif",
      "assurance emprunteur allianz",
+     "assurance emprunteur credit mutuel",
      "assurance emprunteur caisse epargne",
-     "assurance emprunteur société générale",
-     "assurance emprunteur axa"
+     "assurance emprunteur axa",
+     "assurance emprunteur cardif"
     ],
     "assurance prêt immobilier": [
      "assurance prêt immobilier",
@@ -957,8 +957,8 @@
      "mutuelle santé crédit agricole",
      "mutuelle santé agirc arrco",
      "mutuelle santé comparatif",
-     "mutuelle santé leclerc",
-     "mutuelle santé macif"
+     "mutuelle santé macif",
+     "mutuelle santé ameli"
     ],
     "assurance scolaire": [
      "assurance scolaire",
@@ -968,9 +968,9 @@
      "assurance scolaire gratuite",
      "assurance scolaire et extrascolaire",
      "assurance scolaire credit agricole",
-     "assurance scolaire carrefour",
      "assurance scolaire obligatoire",
-     "assurance scolaire en ligne"
+     "assurance scolaire en ligne",
+     "assurance scolaire obligatoire ou pas"
     ],
     "assurance camping-car": [
      "assurance camping-car",
@@ -979,19 +979,19 @@
      "assurance camping-car en ligne",
      "assurance camping-car poids lourd forum",
      "assurance camping-car pas cher",
-     "assurance camping-car habitation principale",
-     "assurance camping-car au kilomètre"
+     "assurance camping-car au kilomètre",
+     "assurance camping-car habitation principale"
     ],
     "assurance moto": [
      "assurance moto",
      "assurance moto pas cher",
      "assurance moto comparateur",
      "assurance moto verte",
-     "assurance moto 50cc",
      "assurance moto 125",
-     "assurance moto amv",
+     "assurance moto 50cc",
      "assurance moto en ligne",
      "assurance moto collection",
+     "assurance moto amv",
      "assurance moto pas cher en ligne"
     ],
     "assurance voiture de collection": [
@@ -1007,8 +1007,8 @@
      "assurance bateau",
      "assurance bateau de plaisance",
      "assurance bateau pas cher",
-     "assurance bateau en ligne",
      "assurance bateau obligatoire",
+     "assurance bateau en ligne",
      "assurance bateau prix",
      "assurance bateau obligatoire ou pas",
      "assurance bateau maaf",
@@ -1029,15 +1029,15 @@
     ],
     "assurance vie": [
      "assurance vie",
-     "assurance vie succession",
      "assurance vie credit agricole",
+     "assurance vie succession",
      "assurance vie luxembourgeoise",
      "assurance vie apres 70 ans",
-     "assurance vie credit mutuel",
      "assurance vie allianz",
      "assurance vie caisse epargne",
-     "assurance vie fonctionnement",
-     "assurance vie fiscalité"
+     "assurance vie maif",
+     "assurance vie credit mutuel",
+     "assurance vie taux"
     ],
     "plan épargne retraite": [
      "plan épargne retraite",
@@ -1047,17 +1047,17 @@
      "plan épargne retraite simulation",
      "plan épargne retraite déductible des impôts",
      "plan épargne retraite banque populaire",
-     "plan épargne retraite credit mutuel",
      "plan épargne retraite caisse d'épargne",
-     "plan épargne retraite imposition"
+     "plan épargne retraite imposition",
+     "plan épargne retraite société générale"
     ],
     "contrat de capitalisation": [
      "contrat de capitalisation",
      "contrat de capitalisation c'est quoi",
      "contrat de capitalisation succession",
      "contrat de capitalisation vs assurance vie",
-     "contrat de capitalisation personne morale",
      "contrat de capitalisation avantages inconvénients",
+     "contrat de capitalisation personne morale",
      "contrat de capitalisation après 70 ans",
      "contrat de capitalisation luxembourgeois",
      "contrat de capitalisation fiscalité",
@@ -1066,12 +1066,12 @@
     "donation": [
      "donation",
      "donation 2027",
+     "donation enfant 2027",
      "donation enfant",
      "donation parent enfant",
      "donation au dernier vivant",
      "donation de son vivant",
-     "donation enfant 2027",
-     "donations familiales 2027",
+     "donation familiale 2027",
      "donation partage",
      "donation petit enfant"
     ],
@@ -1081,11 +1081,11 @@
      "assurance décennale pas cher",
      "assurance décennale prix",
      "assurance décennale pro btp",
-     "assurance décennale en ligne",
      "assurance décennale btp",
+     "assurance décennale en ligne",
      "assurance décennale pas cher en ligne",
-     "assurance décennale c'est quoi",
-     "assurance décennale axa"
+     "assurance décennale axa",
+     "assurance décennale c'est quoi"
     ],
     "assurance dommage ouvrage": [
      "assurance dommage ouvrage",
@@ -1097,7 +1097,7 @@
      "assurance dommage ouvrage credit agricole",
      "assurance dommage ouvrage c'est quoi",
      "assurance dommage ouvrage particulier obligatoire",
-     "assurance dommage ouvrage autoconstruction"
+     "assurance dommage ouvrage copropriété"
     ],
     "prévoyance tns": [
      "prévoyance tns",
@@ -1120,19 +1120,19 @@
      "loi madelin auto entrepreneur",
      "loi madelin mutuelle déduction impôts",
      "loi madelin per",
-     "loi madelin prévoyance",
-     "loi madelin mutuelle comment ça marche"
+     "loi madelin mutuelle comment ça marche",
+     "loi madelin prévoyance"
     ],
     "rc pro": [
      "rc pro",
-     "rc pro auto entrepreneur",
      "rc pro assurance",
+     "rc pro auto entrepreneur",
      "rc professionnelle",
-     "rc pro vtc",
      "rc pro micro entreprise",
      "rc pro en ligne",
      "rc pro pas cher",
      "rc pro credit agricole",
+     "rc pro macif",
      "rc pro axa"
     ],
     "multirisque professionnelle": [
